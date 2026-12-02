@@ -3505,13 +3505,23 @@ body.app-active .global-footer {
 .huge-time {
     font-family: 'Outfit', sans-serif;
     font-weight: 700;
-    font-size: 12rem;
+    font-size: clamp(6rem, 18vw, 14rem);
     line-height: 1;
-    letter-spacing: -4px;
+    letter-spacing: -0.04em;
     color: white;
     margin: 0;
-    text-shadow: 0 0 60px rgba(255, 204, 0, 0.2);
+    text-shadow: 0 0 60px rgba(255, 204, 0, 0.15);
     transition: all 0.3s ease;
+}
+
+.huge-time.is-running {
+    text-shadow: 0 0 80px rgba(255, 204, 0, 0.3);
+    animation: timer-breathe 4s ease-in-out infinite;
+}
+
+@keyframes timer-breathe {
+    0%, 100% { text-shadow: 0 0 60px rgba(255, 204, 0, 0.15); }
+    50% { text-shadow: 0 0 100px rgba(255, 204, 0, 0.35); }
 }
 
 .timer-sub-label {

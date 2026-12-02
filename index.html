@@ -852,35 +852,159 @@
 </div>
 
 <!-- =========================================
-     MOBILE TOP NAV — phoenix + icons
+     MOBILE BOTTOM NAVIGATION
      ========================================= -->
-<nav class="mobile-pill-nav" id="mobile-pill-nav">
+<div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
 
-    <button class="pill-brand" onclick="showPage('home')">
-        <img src="phoenix.svg" alt="IlluminatEd">
-        <span class="pill-brand-text">IlluminatEd</span>
+<nav class="mobile-bottom-nav" id="mobile-bottom-nav">
+
+    <!-- FOCUS -->
+    <div class="mobile-nav-group" data-group="focus">
+
+        <div class="mobile-nav-submenu">
+            <button
+                class="mobile-sub-item"
+                type="button"
+                data-page="dashboard"
+                onclick="mobileNavigate('dashboard')"
+            >
+                <span class="mobile-sub-label">Dashboard</span>
+                <span class="mobile-sub-icon">
+                    <img src="dashboard.svg" alt="">
+                </span>
+            </button>
+
+            <button
+                class="mobile-sub-item"
+                type="button"
+                data-page="timer"
+                onclick="mobileNavigate('timer')"
+            >
+                <span class="mobile-sub-label">Timer</span>
+                <span class="mobile-sub-icon">
+                    <img src="timer.svg" alt="">
+                </span>
+            </button>
+        </div>
+
+        <button
+            class="mobile-main-item"
+            type="button"
+            aria-label="Focus"
+            aria-expanded="false"
+            onclick="toggleMobileGroup('focus')"
+        >
+            <span class="mobile-main-icon">
+                <img src="timer.svg" alt="">
+            </span>
+            <span class="mobile-main-label">Focus</span>
+        </button>
+
+    </div>
+
+
+    <!-- LAUNCHPAD -->
+    <div class="mobile-nav-group mobile-direct-group">
+
+        <button
+            class="mobile-main-item"
+            type="button"
+            data-page="launchpad"
+            aria-label="Launchpad"
+            onclick="mobileNavigate('launchpad')"
+        >
+            <span class="mobile-main-icon">
+                <img src="launchpad.svg" alt="">
+            </span>
+            <span class="mobile-main-label">Launchpad</span>
+        </button>
+
+    </div>
+
+
+    <!-- HOME -->
+    <div class="mobile-nav-group mobile-home-group">
+
+        <button
+            class="mobile-main-item mobile-home-item"
+            type="button"
+            data-page="home"
+            aria-label="Home"
+            onclick="mobileNavigate('home')"
+        >
+            <span class="mobile-main-icon">
+                <img src="home.svg" alt="">
+            </span>
+            <span class="mobile-main-label">Home</span>
+        </button>
+
+    </div>
+
+
+    <!-- SANCTUARY -->
+    <div class="mobile-nav-group" data-group="sanctuary">
+
+        <div class="mobile-nav-submenu">
+
+            <button
+                class="mobile-sub-item"
+                type="button"
+                data-page="thoughts"
+                onclick="mobileNavigate('thoughts')"
+            >
+                <span class="mobile-sub-label">Thoughts</span>
+                <span class="mobile-sub-icon">
+                    <img src="thoughts.svg" alt="">
+                </span>
+            </button>
+
+            <button
+                class="mobile-sub-item"
+                type="button"
+                data-page="vault"
+                onclick="mobileNavigate('vault')"
+            >
+                <span class="mobile-sub-label">Vault of Fame</span>
+                <span class="mobile-sub-icon">
+                    <img src="vault.svg" alt="">
+                </span>
+            </button>
+
+        </div>
+
+        <button
+            class="mobile-main-item"
+            type="button"
+            aria-label="My Sanctuary"
+            aria-expanded="false"
+            onclick="toggleMobileGroup('sanctuary')"
+        >
+            <span class="mobile-main-icon">
+                <img src="thoughts.svg" alt="">
+            </span>
+            <span class="mobile-main-label">Sanctuary</span>
+        </button>
+
+    </div>
+
+
+    <!-- ACCOUNT -->
+<div class="mobile-nav-group mobile-direct-group">
+
+    <button
+        class="mobile-main-item"
+        type="button"
+        data-page="settings"
+        aria-label="Account"
+        onclick="mobileNavigate('settings')"
+    >
+        <span class="mobile-main-icon">
+            <img src="settings.svg" alt="">
+        </span>
+        <span class="mobile-main-label">Account</span>
     </button>
 
-    <div class="pill-divider"></div>
-
-    <button class="pill-item active" data-page="home" onclick="showPage('home')">
-        <img src="home.svg" alt="Home">
-    </button>
-    <button class="pill-item" data-page="timer" onclick="showPage('timer')">
-        <img src="timer.svg" alt="Timer">
-    </button>
-    <button class="pill-item" data-page="dashboard" onclick="showPage('dashboard')">
-        <img src="dashboard.svg" alt="Dashboard">
-    </button>
-    <button class="pill-item" data-page="thoughts" onclick="showPage('thoughts')">
-        <img src="thoughts.svg" alt="Thoughts">
-    </button>
-    <button class="pill-item" data-page="launchpad" onclick="showPage('launchpad')">
-        <img src="launchpad.svg" alt="Launchpad">
-    </button>
-    <button class="pill-item" data-page="vault" onclick="showPage('vault')">
-        <img src="vault.svg" alt="Vault">
-    </button>
+</div>
 
 </nav>
 
