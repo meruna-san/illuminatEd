@@ -5,12 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IlluminatEd | Aesthetic Focus</title>
-    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="icon" type="image/png" href="assets/logos/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://illuminated.pages.dev/">
 <meta property="og:title" content="IlluminatEd — Turn your consistency into a constellation">
 <meta property="og:description" content="A study app that makes consistency feel like building something. Focus timer, journal, opportunities, and a constellation that fills as you show up.">
-<meta property="og:image" content="https://illuminated.pages.dev/og-image.png">
+<meta property="og:image" content="https://illuminated.pages.dev/assets/logos/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="IlluminatEd">
@@ -19,12 +19,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="IlluminatEd — Turn your consistency into a constellation">
 <meta name="twitter:description" content="A study app that makes consistency feel like building something. Focus timer, journal, opportunities, and a constellation that fills as you show up.">
-<meta name="twitter:image" content="https://illuminated.pages.dev/og-image.png">
+<meta name="twitter:image" content="https://illuminated.pages.dev/assets/logos/og-image.png">
 
 <!-- SEO description (Google search) -->
 <meta name="description" content="IlluminatEd is a study app that makes consistency feel like building something. Focus timer, journal, opportunities, and a constellation that fills as you show up.">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital@1&family=JetBrains+Mono:wght@500&family=Outfit:wght@300;400;700;800&display=swap" rel="stylesheet">
     <style>
         #time-limit-drawer {
@@ -105,9 +105,9 @@
         }
     </script>
 
-    <script src="auth.js" defer></script>
-    <script src="activity-tracker.js" defer></script>
-    <script src="script.js" defer></script> 
+    <script src="js/auth.js" defer></script>
+    <script src="js/activity-tracker.js" defer></script>
+    <script src="js/script.js" defer></script> 
 </head>
 <body>
     <!-- ONBOARDING MODALS -->
@@ -137,7 +137,7 @@
 <div id="intro-screen" class="intro-screen">
     <div class="intro-stage">
         <div class="intro-bulb-wrap">
-            <img src="lightbulb-glow.svg" alt="" class="intro-bulb">
+            <img src="assets/logos/lightbulb-glow.svg" alt="" class="intro-bulb">
         </div>
         <div class="intro-word">
             <span class="intro-letter">l</span>
@@ -361,7 +361,7 @@
 
     <aside class="app-sidebar">
     <div class="sidebar-brand">
-        <img src="phoenix.svg" alt="IlluminatEd" class="sidebar-logo">
+        <img src="assets/illustrations/phoenix.svg" alt="IlluminatEd" class="sidebar-logo">
         <div class="sidebar-brand-text">
             <div class="sidebar-brand-name">IlluminatEd</div>
             <div class="sidebar-brand-tagline">"arise from the ashes"</div>
@@ -369,7 +369,7 @@
     </div>
 
     <button class="sidebar-toggle-btn" id="sidebar-toggle-btn" onclick="toggleSidebar()">
-    <img src="collapse-icon.svg" alt="Collapse" class="toggle-svg" id="toggle-icon-img">
+    <img src="assets/icons/collapse-icon.svg" alt="Collapse" class="toggle-svg" id="toggle-icon-img">
     <span class="toggle-text">HIDE</span>
 </button>
 
@@ -378,15 +378,15 @@
         <div class="sidebar-section">
             <div class="sidebar-section-label">Focus</div>
             <button class="sidebar-item active" data-page="home" onclick="showPage('home')">
-                <img src="home.svg" alt="" class="sidebar-icon">
+                <img src="assets/icons/home.svg" alt="" class="sidebar-icon">
                 <span>Home</span>
             </button>
             <button class="sidebar-item" data-page="timer" onclick="showPage('timer')">
-                <img src="timer.svg" alt="" class="sidebar-icon">
+                <img src="assets/icons/timer.svg" alt="" class="sidebar-icon">
                 <span>Timer</span>
             </button>
             <button class="sidebar-item" data-page="dashboard" onclick="showPage('dashboard')">
-                <img src="dashboard.svg" alt="" class="sidebar-icon">
+                <img src="assets/icons/dashboard.svg" alt="" class="sidebar-icon">
                 <span>Dashboard</span>
             </button>
         </div>
@@ -394,7 +394,7 @@
         <div class="sidebar-section">
             <div class="sidebar-section-label">Launchpad</div>
             <button class="sidebar-item" data-page="launchpad" onclick="showPage('launchpad')">
-                <img src="launchpad.svg" alt="" class="sidebar-icon">
+                <img src="assets/icons/launchpad.svg" alt="" class="sidebar-icon">
                 <span>Launchpad</span>
             </button>
         </div>
@@ -402,11 +402,11 @@
         <div class="sidebar-section">
             <div class="sidebar-section-label">My Sanctuary</div>
             <button class="sidebar-item" data-page="thoughts" onclick="showPage('thoughts')">
-                <img src="thoughts.svg" alt="" class="sidebar-icon">
+                <img src="assets/icons/thoughts.svg" alt="" class="sidebar-icon">
                 <span>Thoughts</span>
             </button>
             <button class="sidebar-item" data-page="vault" onclick="showPage('vault')">
-                <img src="vault.svg" alt="" class="sidebar-icon">
+                <img src="assets/icons/vault.svg" alt="" class="sidebar-icon">
                 <span>Vault of Fame</span>
             </button>
         </div>
@@ -414,7 +414,7 @@
         <div class="sidebar-section">
             <div class="sidebar-section-label">Account</div>
             <button class="sidebar-item" data-page="settings" onclick="showPage('settings')">
-                <img src="settings.svg" alt="" class="sidebar-icon">
+                <img src="assets/icons/settings.svg" alt="" class="sidebar-icon">
                 <span>Settings</span>
             </button>
         </div>
@@ -428,7 +428,7 @@
         
         <div class="home-welcome">
             <div class="profile-avatar" style="width: 60px; height: 60px;">
-                <img src="phoenix.svg" alt="Avatar">
+                <img src="assets/illustrations/phoenix.svg" alt="Avatar">
             </div>
             <div>
                 <h2 class="home-greeting" id="home-username-display">Welcome back.</h2>
@@ -870,7 +870,7 @@
             >
                 <span class="mobile-sub-label">Dashboard</span>
                 <span class="mobile-sub-icon">
-                    <img src="dashboard.svg" alt="">
+                    <img src="assets/icons/dashboard.svg" alt="">
                 </span>
             </button>
 
@@ -882,7 +882,7 @@
             >
                 <span class="mobile-sub-label">Timer</span>
                 <span class="mobile-sub-icon">
-                    <img src="timer.svg" alt="">
+                    <img src="assets/icons/timer.svg" alt="">
                 </span>
             </button>
         </div>
@@ -895,7 +895,7 @@
             onclick="toggleMobileGroup('focus')"
         >
             <span class="mobile-main-icon">
-                <img src="book.svg" alt="">
+                <img src="assets/icons/book.svg" alt="">
             </span>
             <span class="mobile-main-label">Focus</span>
         </button>
@@ -914,7 +914,7 @@
             onclick="mobileNavigate('launchpad')"
         >
             <span class="mobile-main-icon">
-                <img src="launchpad.svg" alt="">
+                <img src="assets/icons/launchpad.svg" alt="">
             </span>
             <span class="mobile-main-label">Launchpad</span>
         </button>
@@ -933,7 +933,7 @@
             onclick="mobileNavigate('home')"
         >
             <span class="mobile-main-icon">
-                <img src="home.svg" alt="">
+                <img src="assets/icons/home.svg" alt="">
             </span>
             <span class="mobile-main-label">Home</span>
         </button>
@@ -954,7 +954,7 @@
             >
                 <span class="mobile-sub-label">Thoughts</span>
                 <span class="mobile-sub-icon">
-                    <img src="thoughts.svg" alt="">
+                    <img src="assets/icons/thoughts.svg" alt="">
                 </span>
             </button>
 
@@ -966,7 +966,7 @@
             >
                 <span class="mobile-sub-label">Vault of Fame</span>
                 <span class="mobile-sub-icon">
-                    <img src="vault.svg" alt="">
+                    <img src="assets/icons/vault.svg" alt="">
                 </span>
             </button>
 
@@ -980,7 +980,7 @@
             onclick="toggleMobileGroup('sanctuary')"
         >
             <span class="mobile-main-icon">
-                <img src="room.svg" alt="">
+                <img src="assets/icons/room.svg" alt="">
             </span>
             <span class="mobile-main-label">Sanctuary</span>
         </button>
@@ -999,7 +999,7 @@
         onclick="mobileNavigate('settings')"
     >
         <span class="mobile-main-icon">
-            <img src="settings.svg" alt="">
+            <img src="assets/icons/settings.svg" alt="">
         </span>
         <span class="mobile-main-label">Account</span>
     </button>
@@ -1071,7 +1071,7 @@
 <footer class="global-footer">
     <div class="footer-content">
         <div class="footer-left">
-            <img src="phoenix.svg" alt="IlluminatEd" class="footer-logo">
+            <img src="assets/illustrations/phoenix.svg" alt="IlluminatEd" class="footer-logo">
             <span class="footer-brand-name">IlluminatEd</span>
         </div>
         <div class="footer-right">

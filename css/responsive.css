@@ -12,6 +12,13 @@
 .sleep-toast-backdrop {
     display: none !important;
 }
+#mobile-bottom-nav {
+    display: none;
+}
+
+#mobile-nav-backdrop {
+    display: none;
+}
 /* =========================================
    Mobile
 ========================================= */
@@ -964,7 +971,7 @@
     width: auto !important;
     height: 72px;
 
-    display: flex !important;
+    display: flex;
     align-items: center;
     justify-content: space-around;
 
