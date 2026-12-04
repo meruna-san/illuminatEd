@@ -1327,7 +1327,7 @@ input[type="checkbox"]:checked { background: var(--accent); border-color: var(--
     gap: 12px;
 }
 
-#auth-email, #auth-password {
+#auth-username, #auth-email, #auth-password {
     width: 100%;
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -2338,7 +2338,7 @@ body.app-active .app-shell {
     display: flex;
 }
 
-body.app-active nav:not(.mobile-pill-nav),
+body.app-active nav:not(.mobile-pill-nav):not(#mobile-bottom-nav),
 body.app-active .mobile-menu,
 body.app-active #time-limit-drawer {
     display: none !important;
@@ -3579,4 +3579,29 @@ body.app-active .global-footer {
     font-size: 20vw;
 }
 
-    
+/* =========================================
+   LOGIN FORM HEADING
+========================================= */
+
+.login-form-heading {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.45rem;
+    font-weight: 400;
+    color: #f0d58a;
+    margin: 1.8rem 0 1.2rem;
+    transition: opacity 0.2s ease;
+}
+
+/* =========================================
+   USERNAME FIELD
+========================================= */
+
+#auth-username {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#auth-username[hidden] {
+    display: none;
+}

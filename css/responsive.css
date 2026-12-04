@@ -20,10 +20,18 @@
     display: none;
 }
 /* =========================================
-   Mobile
+   mobilee
 ========================================= */
 
 @media (max-width: 768px) {
+
+   body.app-active #mobile-bottom-nav {
+    display: flex;
+}
+
+body.app-active #mobile-nav-backdrop {
+    display: block;
+}
 
     .breathing-logo {
         font-size: 2.5rem;
@@ -44,7 +52,7 @@
     }
 
     /* =========================
-    TIMER
+    timer
     ========================= */
 
     .timer-container{
@@ -78,7 +86,7 @@
     }
 
     /* =========================
-    DASHBOARD
+    dashboard
     ========================= */
 
     .bento-grid{
@@ -130,7 +138,7 @@
     }
 
     /* =========================
-    LAUNCHPAD MOBILE
+    launchpad thing
     ========================= */
 
     .filter-bar,
@@ -173,7 +181,7 @@
     }
 
     /* =========================
-    VAULT MOBILE
+    vault of fame
     ========================= */
 
     .vault-hero{
@@ -225,7 +233,7 @@
     }
 
     /* ======================================
-    THOUGHTS MOBILE
+    thoughtss
     ====================================== */
 
     .thoughts-workspace-container{
@@ -961,25 +969,23 @@
    bottom nav
    ========================================= */
 
+body.app-active #mobile-bottom-nav {
+    display: flex;
+}
+
 #mobile-bottom-nav {
     position: fixed !important;
 
     left: 12px !important;
     right: 12px !important;
     bottom: 12px !important;
-
     width: auto !important;
     height: 72px;
-
-    display: flex;
     align-items: center;
     justify-content: space-around;
-
     gap: 4px;
     padding: 7px;
-
     box-sizing: border-box;
-
     background:
         linear-gradient(
             135deg,

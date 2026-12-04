@@ -173,24 +173,78 @@
 <section id="login-page" class="page">
     <div class="login-shell">
         <div class="login-card">
+
             <h1 class="login-logo">IlluminatEd</h1>
             <p class="login-tagline">Focus. Build. Illuminate.</p>
 
             <div class="login-toggle">
-                <button id="tab-signin" class="login-tab active" onclick="switchAuthTab('signin')">Sign In</button>
-                <button id="tab-signup" class="login-tab" onclick="switchAuthTab('signup')">Sign Up</button>
+                <button
+                    id="tab-signin"
+                    class="login-tab active"
+                    type="button"
+                    onclick="switchAuthTab('signin')"
+                >
+                    Sign In
+                </button>
+
+                <button
+                    id="tab-signup"
+                    class="login-tab"
+                    type="button"
+                    onclick="switchAuthTab('signup')"
+                >
+                    Sign Up
+                </button>
             </div>
 
+            <p id="login-form-heading" class="login-form-heading">
+                Welcome back.
+            </p>
+
             <form id="login-form" onsubmit="handleAuthSubmit(event)">
-                <input type="email" id="auth-email" placeholder="Email" autocomplete="email" required>
-                <input type="password" id="auth-password" placeholder="Password" autocomplete="current-password" required minlength="6">
+                <input type="text" id="auth-username" placeholder="Username" hidden>
+
+                <input
+                    type="text"
+                    id="auth-username"
+                    placeholder="Username"
+                    autocomplete="username"
+                    hidden
+                >
+
+                <input
+                    type="email"
+                    id="auth-email"
+                    placeholder="Email"
+                    autocomplete="email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="auth-password"
+                    placeholder="Password"
+                    autocomplete="current-password"
+                    required
+                    minlength="6"
+                >
+
                 <div id="auth-error" class="auth-error"></div>
-                <button type="submit" id="auth-submit" class="glow-button auth-submit">SIGN IN</button>
+
+                <button
+                    type="submit"
+                    id="auth-submit"
+                    class="glow-button auth-submit"
+                >
+                    SIGN IN
+                </button>
+
                 <p class="login-legal-text">
-    By continuing, you agree to our 
-    <a href="terms.html">Terms of Service</a> and 
-    <a href="privacy.html">Privacy Policy</a>.
-</p>
+                    By continuing, you agree to our
+                    <a href="terms.html">Terms of Service</a> and
+                    <a href="privacy.html">Privacy Policy</a>.
+                </p>
+
             </form>
         </div>
     </div>
