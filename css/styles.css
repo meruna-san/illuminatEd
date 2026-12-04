@@ -2338,7 +2338,6 @@ body.app-active .app-shell {
     display: flex;
 }
 
-body.app-active nav:not(.mobile-pill-nav):not(#mobile-bottom-nav),
 body.app-active .mobile-menu,
 body.app-active #time-limit-drawer {
     display: none !important;
