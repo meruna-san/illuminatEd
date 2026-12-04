@@ -449,33 +449,57 @@ function advanceAstronomicalProgress() {
     saveProgress();
 }
 
+
 function renderVaultGallery() {
     const shelf = document.getElementById('vault-gallery');
     if (!shelf) return;
 
-    if (vaultCollection.length === 0) {
-        shelf.innerHTML = `<div class="empty-vault-notice">No completed constellations discovered yet. Execute non-repetitive goals to unlock entries.</div>`;
+    shelf.replaceChildren();
+
+    if (!Array.isArray(vaultCollection) || vaultCollection.length === 0) {
+        const emptyNotice = document.createElement('div');
+        emptyNotice.className = 'empty-vault-notice';
+        emptyNotice.textContent =
+            'No completed constellations discovered yet. Execute non-repetitive goals to unlock entries.';
+
+        shelf.appendChild(emptyNotice);
         return;
     }
 
-shelf.innerHTML = vaultCollection.map(item => `
-    <div class="vault-card">
-        <div class="icon">🌌</div>
+    vaultCollection.forEach(item => {
+        if (!item || typeof item !== 'object') return;
 
-        <div class="title">
-            ${item.name}
-        </div>
+        const card = document.createElement('div');
+        card.className = 'vault-card';
 
-        <div class="stars">
-            ${"★".repeat(item.stars)}
-        </div>
+        const icon = document.createElement('div');
+        icon.className = 'icon';
+        icon.textContent = '🌌';
 
-        <div class="date">
-            ${item.date}
-        </div>
-    </div>
-`).join('');
+        const title = document.createElement('div');
+        title.className = 'title';
+        title.textContent =
+            typeof item.name === 'string' ? item.name : '';
+
+        const stars = document.createElement('div');
+        stars.className = 'stars';
+
+        const starCount = Number.isInteger(item.stars)
+            ? Math.max(0, Math.min(item.stars, 30))
+            : 0;
+
+        stars.textContent = '★'.repeat(starCount);
+
+        const date = document.createElement('div');
+        date.className = 'date';
+        date.textContent =
+            typeof item.date === 'string' ? item.date : '';
+
+        card.append(icon, title, stars, date);
+        shelf.appendChild(card);
+    });
 }
+
 
 function renderAppCanvasLoop() {
     const canvas = document.getElementById('app-canvas');
@@ -611,90 +635,141 @@ function checkAntiSpamValidity(rawString) {
     return true;
 }
 
-// --- LOCAL STORAGE DATA ENGINE FOR TASKS & GOALS ---
+
+// --- SECURE LOCAL STORAGE DATA ENGINE ---
+
+function readStoredStringArray(key) {
+    try {
+        const data = JSON.parse(localStorage.getItem(key) || "[]");
+
+        if (!Array.isArray(data)) return [];
+
+        return data.filter(
+            item => typeof item === "string"
+        );
+    } catch (error) {
+        console.warn(`Invalid stored data for ${key}`, error);
+        return [];
+    }
+}
+
+function createTaskListItem(value, isGoal = false) {
+    const li = document.createElement("li");
+
+    const textNode = document.createElement("span");
+    textNode.className = "task-text-node";
+
+    // textContent treats user input as text, never HTML.
+    textNode.textContent = isGoal ? `🎯 ${value}` : value;
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+
+    checkbox.addEventListener("change", function () {
+        window.handleItemCompletion(this);
+    });
+
+    li.appendChild(textNode);
+    li.appendChild(checkbox);
+
+    return li;
+}
+
 function saveListsToStorage() {
     const tasks = [];
-    document.querySelectorAll('#task-list li').forEach(li => {
-        tasks.push(li.querySelector('.task-text-node').textContent);
-    });
+    document.querySelectorAll("#task-list .task-text-node")
+        .forEach(node => tasks.push(node.textContent));
+
     const goals = [];
-    document.querySelectorAll('#goal-list li').forEach(li => {
-        goals.push(li.querySelector('.task-text-node').textContent.replace('🎯 ', ''));
-    });
-    localStorage.setItem('dashboard_tasks', JSON.stringify(tasks));
-    localStorage.setItem('dashboard_goals', JSON.stringify(goals));
+    document.querySelectorAll("#goal-list .task-text-node")
+        .forEach(node => {
+            goals.push(node.textContent.replace(/^🎯\s*/, ""));
+        });
+
+    localStorage.setItem("dashboard_tasks", JSON.stringify(tasks));
+    localStorage.setItem("dashboard_goals", JSON.stringify(goals));
 }
 
 function loadStoredLists() {
-    const storedTasks = JSON.parse(localStorage.getItem('dashboard_tasks')) || [];
-    const storedGoals = JSON.parse(localStorage.getItem('dashboard_goals')) || [];
-    
-    const taskList = document.getElementById('task-list');
-    const goalList = document.getElementById('goal-list');
-    
-    if(taskList) {
-        taskList.innerHTML = '';
-        storedTasks.forEach(val => {
-            const li = document.createElement('li');
-            li.innerHTML = `<span class="task-text-node">${val}</span><input type="checkbox" onchange="window.handleItemCompletion(this)">`;
-            taskList.appendChild(li);
+    const storedTasks = readStoredStringArray("dashboard_tasks");
+    const storedGoals = readStoredStringArray("dashboard_goals");
+
+    const taskList = document.getElementById("task-list");
+    const goalList = document.getElementById("goal-list");
+
+    if (taskList) {
+        taskList.replaceChildren();
+
+        storedTasks.forEach(value => {
+            taskList.appendChild(createTaskListItem(value));
         });
     }
-    if(goalList) {
-        goalList.innerHTML = '';
-        storedGoals.forEach(val => {
-            const li = document.createElement('li');
-            li.innerHTML = `<span class="task-text-node">🎯 ${val}</span><input type="checkbox" onchange="window.handleItemCompletion(this)">`;
-            goalList.appendChild(li);
+
+    if (goalList) {
+        goalList.replaceChildren();
+
+        storedGoals.forEach(value => {
+            goalList.appendChild(createTaskListItem(value, true));
         });
     }
 }
 
 // --- TASK ENTRY ACTIONS ---
-window.addTask = function() {
-    const input = document.getElementById('task-input');
-    const val = input ? input.value.trim() : "";
-    if (!val) return;
 
-    const li = document.createElement('li');
-    li.innerHTML = `<span class="task-text-node">${val}</span><input type="checkbox" onchange="window.handleItemCompletion(this)">`;
-    document.getElementById('task-list').appendChild(li);
-    input.value = '';
+window.addTask = function () {
+    const input = document.getElementById("task-input");
+    const taskList = document.getElementById("task-list");
+
+    const value = input ? input.value.trim() : "";
+
+    if (!value || !taskList) return;
+
+    taskList.appendChild(createTaskListItem(value));
+
+    input.value = "";
     saveListsToStorage();
 };
 
-window.addGoal = function() {
-    const input = document.getElementById('goal-input');
-    const val = input ? input.value.trim() : "";
-    if (!val) return;
+window.addGoal = function () {
+    const input = document.getElementById("goal-input");
+    const goalList = document.getElementById("goal-list");
 
-    const li = document.createElement('li');
-    li.innerHTML = `<span class="task-text-node">🎯 ${val}</span><input type="checkbox" onchange="window.handleItemCompletion(this)">`;
-    document.getElementById('goal-list').appendChild(li);
-    input.value = '';
+    const value = input ? input.value.trim() : "";
+
+    if (!value || !goalList) return;
+
+    goalList.appendChild(createTaskListItem(value, true));
+
+    input.value = "";
     saveListsToStorage();
 };
 
-window.handleItemCompletion = function(checkboxElement) {
-    if (checkboxElement.checked) {
-        const textNode = checkboxElement.parentElement.querySelector('.task-text-node');
-        const processingContentString = textNode ? textNode.textContent : "";
-        const isSpamShieldClean = checkAntiSpamValidity(processingContentString);
+window.handleItemCompletion = function (checkboxElement) {
+    if (!checkboxElement.checked) return;
 
-        if (isSpamShieldClean) {
-            ActivityTracker.addTask(processingContentString);
-            advanceAstronomicalProgress();
-            verifyStreakIntegrity(true);
-        } else {
-            checkboxElement.parentElement.style.borderColor = "rgba(255, 0, 0, 0.4)";
-        }
+    const textNode = checkboxElement.parentElement
+        .querySelector(".task-text-node");
 
-        setTimeout(() => { 
-            checkboxElement.parentElement.remove(); 
-            saveListsToStorage();
-        }, 400);
+    const processingContentString = textNode
+        ? textNode.textContent
+        : "";
+
+    const isSpamShieldClean =
+        checkAntiSpamValidity(processingContentString);
+
+    if (isSpamShieldClean) {
+        ActivityTracker.addTask(processingContentString);
+        advanceAstronomicalProgress();
+        verifyStreakIntegrity(true);
+    } else {
+        checkboxElement.parentElement.style.borderColor =
+            "rgba(255, 0, 0, 0.4)";
     }
 
+    setTimeout(() => {
+        checkboxElement.parentElement.remove();
+        saveListsToStorage();
+    }, 400);
 };
 
 // --- LAUNCHPAD SUBSYSTEM RENDER ENGINE ---
@@ -847,34 +922,51 @@ const IlluminatEdThoughts = (function(){
         if(overlay) overlay.textContent = MOTIVATIONAL_QUOTES[randomIndex];
     }
 
-    function updateHistoryUI() {
-        if(historyShelf) {
-            historyShelf.innerHTML = '';
-            compiledBookEntries.forEach((entry, idx) => {
-                const item = document.createElement('div');
-                item.className = 'history-item';
-                item.style.cssText = "padding: 8px 12px; margin-bottom: 6px; background: rgba(255,255,255,0.03); border-radius: 6px; cursor: pointer;";
-                item.innerHTML = `
-<div class="receipt-day">
-    DAY ${String(idx + 1).padStart(2,"0")}
-</div>
+    
+function updateHistoryUI() {
+    if (historyShelf) {
+        historyShelf.replaceChildren();
 
-<div class="receipt-date">
-    ${(entry.date || "").toUpperCase()}
-</div>
+        compiledBookEntries.forEach((entry, idx) => {
+            const item = document.createElement('div');
+            item.className = 'history-item';
 
-<div class="receipt-divider"></div>
+            item.style.cssText =
+                "padding: 8px 12px; margin-bottom: 6px; background: rgba(255,255,255,0.03); border-radius: 6px; cursor: pointer;";
 
-<div class="receipt-meta">
-    ARCHIVED ENTRY
-</div>
-`;
-                item.onclick = () => loadEntryForEditing(idx);
-                historyShelf.appendChild(item);
+            const day = document.createElement('div');
+            day.className = 'receipt-day';
+            day.textContent = `DAY ${String(idx + 1).padStart(2, "0")}`;
+
+            const date = document.createElement('div');
+            date.className = 'receipt-date';
+            date.textContent =
+                typeof entry.date === 'string'
+                    ? entry.date.toUpperCase()
+                    : '';
+
+            const divider = document.createElement('div');
+            divider.className = 'receipt-divider';
+
+            const meta = document.createElement('div');
+            meta.className = 'receipt-meta';
+            meta.textContent = 'ARCHIVED ENTRY';
+
+            item.append(day, date, divider, meta);
+
+            item.addEventListener('click', () => {
+                loadEntryForEditing(idx);
             });
-        }
-        if(bookCount) bookCount.textContent = `${compiledBookEntries.length} ENTRIES`;
+
+            historyShelf.appendChild(item);
+        });
     }
+
+    if (bookCount) {
+        bookCount.textContent = `${compiledBookEntries.length} ENTRIES`;
+    }
+}
+
 
     function updateMobilePastButtonState() {
     const pastBtn = document.getElementById('mobile-past-btn');
@@ -916,49 +1008,105 @@ function updateMobileHistoryUI() {
     const list = document.getElementById('mobile-history-list');
     if (!list) return;
 
-    list.innerHTML = '';
+    list.replaceChildren();
+
     if (compiledBookEntries.length === 0) {
-        list.innerHTML = `<div style="text-align:center;color:#666;padding:2rem 0;font-style:italic;">No past entries yet.</div>`;
+        const emptyMessage = document.createElement('div');
+        emptyMessage.style.cssText =
+            "text-align:center;color:#666;padding:2rem 0;font-style:italic;";
+        emptyMessage.textContent = 'No past entries yet.';
+
+        list.appendChild(emptyMessage);
         return;
     }
 
     compiledBookEntries.forEach((entry, idx) => {
         const item = document.createElement('div');
         item.className = 'history-item';
-        item.innerHTML = `
-            <div class="receipt-day">DAY ${String(idx + 1).padStart(2, "0")}</div>
-            <div class="receipt-date">${(entry.date || "").toUpperCase()}</div>
-            <div class="receipt-divider"></div>
-            <div class="receipt-meta">TAP TO EDIT</div>
-        `;
-        item.onclick = () => {
+
+        const day = document.createElement('div');
+        day.className = 'receipt-day';
+        day.textContent = `DAY ${String(idx + 1).padStart(2, "0")}`;
+
+        const date = document.createElement('div');
+        date.className = 'receipt-date';
+        date.textContent =
+            typeof entry.date === 'string'
+                ? entry.date.toUpperCase()
+                : '';
+
+        const divider = document.createElement('div');
+        divider.className = 'receipt-divider';
+
+        const meta = document.createElement('div');
+        meta.className = 'receipt-meta';
+        meta.textContent = 'TAP TO EDIT';
+
+        item.append(day, date, divider, meta);
+
+        item.addEventListener('click', () => {
             loadEntryForEditing(idx);
             closeMobileHistory();
             updateMobilePastButtonState();
-        };
+        });
+
         list.appendChild(item);
     });
 }
 
-    function loadEntryForEditing(idx) {
-    if(idx < 0 || idx >= compiledBookEntries.length) return;
+    
+function loadEntryForEditing(idx) {
+    if (idx < 0 || idx >= compiledBookEntries.length) return;
+
     currentViewingPageIndex = idx;
     const entry = compiledBookEntries[idx];
 
-    const parts = Array.isArray(entry.text) ? entry.text : [entry.text || ''];
+    const parts = Array.isArray(entry.text)
+        ? entry.text
+        : [entry.text || ''];
 
-    if(input) {
-        input.innerHTML = parts
-            .map(p => `<div class="entry-part">${String(p)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/\n/g, '<br>')}</div>`)
-            .join('<hr class="entry-divider" contenteditable="false">');
+    if (input) {
+        input.replaceChildren();
+
+        parts.forEach((part, index) => {
+            const paragraph = document.createElement('div');
+            paragraph.className = 'entry-part';
+
+            const lines = String(part).split('\n');
+
+            lines.forEach((line, lineIndex) => {
+                if (lineIndex > 0) {
+                    paragraph.appendChild(document.createElement('br'));
+                }
+
+                paragraph.appendChild(
+                    document.createTextNode(line)
+                );
+            });
+
+            input.appendChild(paragraph);
+
+            if (index < parts.length - 1) {
+                const divider = document.createElement('hr');
+                divider.className = 'entry-divider';
+                divider.setAttribute('contenteditable', 'false');
+                input.appendChild(divider);
+            }
+        });
     }
-    if(bookMirrorText) bookMirrorText.textContent = parts.join('\n\n') || '...';
-    if(overlay) overlay.style.opacity = parts.join('').trim() ? '0' : '1';
-    if(stamp) stamp.textContent = `DAY ${idx + 1} (EDITING)`;
+
+    if (bookMirrorText) {
+        bookMirrorText.textContent = parts.join('\n\n') || '...';
+    }
+
+    if (overlay) {
+        overlay.style.opacity = parts.join('').trim() ? '0' : '1';
+    }
+
+    if (stamp) {
+        stamp.textContent = `DAY ${idx + 1} (EDITING)`;
+    }
+
     updatePageIndicator();
     updateMobilePastButtonState();
 }
@@ -973,48 +1121,103 @@ function updateMobileHistoryUI() {
     updateMobilePastButtonState();
 }
 
-    function renderSingleDeckContent(){
-        if(!deckCardContainer || !transitionWrapper || !chroniclePageDisplay) return;
+    
+function renderSingleDeckContent() {
+    if (!deckCardContainer || !transitionWrapper || !chroniclePageDisplay) return;
 
-        const currentTitle = (bookTitleInput && bookTitleInput.value) || 'Thoughts';
-        const currentPalette = WEALTHY_FOOD_PALETTES[currentPaletteIndex];
+    const currentTitle = (bookTitleInput && bookTitleInput.value) || 'Thoughts';
+    const currentPalette = WEALTHY_FOOD_PALETTES[currentPaletteIndex];
 
-        if(singleChronicleIndex === 0){
-            deckCardContainer.className = 'single-deck-card display-cover';
-            if(bookCover) deckCardContainer.style.background = bookCover.style.background || 'linear-gradient(135deg, #2b1f11 0%, #1c150c 100%)';
-            deckCardContainer.style.color = 'white';
-            chroniclePageDisplay.textContent = 'COVER';
+    transitionWrapper.replaceChildren();
 
-            transitionWrapper.innerHTML = `
-                <div style="margin: auto; text-align: center;">
-                    <h1 class="cover-title-text">${currentTitle.toUpperCase()}</h1>
-                    <div class="cover-separator" style="margin: 1.5rem auto;"></div>
-                    <p class="cover-sub-text">Volume I</p>
-                </div>
-            `;
-            return;
+    if (singleChronicleIndex === 0) {
+        deckCardContainer.className = 'single-deck-card display-cover';
+
+        if (bookCover) {
+            deckCardContainer.style.background =
+                bookCover.style.background ||
+                'linear-gradient(135deg, #2b1f11 0%, #1c150c 100%)';
         }
 
-        deckCardContainer.className = 'single-deck-card display-page';
-        deckCardContainer.style.background = currentPalette.bg;
-        deckCardContainer.style.backgroundColor = currentPalette.bg;
-        deckCardContainer.style.color = currentPalette.text;
-        chroniclePageDisplay.textContent = `${singleChronicleIndex} / ${compiledBookEntries.length}`;
+        deckCardContainer.style.color = 'white';
+        chroniclePageDisplay.textContent = 'COVER';
 
-        const entry = compiledBookEntries[singleChronicleIndex - 1];
-const parts = entry && Array.isArray(entry.text)
-    ? entry.text
-    : (entry ? [entry.text] : ['No data collected.']);
+        const wrapper = document.createElement('div');
+        wrapper.style.cssText = 'margin: auto; text-align: center;';
 
-const bodyHtml = parts
-    .map(p => `<div class="chronicle-part" style="white-space: pre-wrap; line-height: 1.6;">${p.replace(/</g, '&lt;')}</div>`)
-    .join('<hr class="entry-divider">');
+        const title = document.createElement('h1');
+        title.className = 'cover-title-text';
+        title.textContent = currentTitle.toUpperCase();
 
-transitionWrapper.innerHTML = `
-    <div class="page-header-real" style="color: ${currentPalette.text}; opacity: 0.7; border-bottom: 1px solid rgba(0,0,0,0.15); padding-bottom: 8px; margin-bottom: 12px; font-weight:600;">${currentTitle}</div>
-    <div id="inner-deck-body" class="page-body-real" style="color: ${currentPalette.text};">[ DAY ${singleChronicleIndex} ]<br><br>${bodyHtml}</div>
-`;
+        const separator = document.createElement('div');
+        separator.className = 'cover-separator';
+        separator.style.margin = '1.5rem auto';
+
+        const subtitle = document.createElement('p');
+        subtitle.className = 'cover-sub-text';
+        subtitle.textContent = 'Volume I';
+
+        wrapper.append(title, separator, subtitle);
+        transitionWrapper.appendChild(wrapper);
+        return;
     }
+
+    deckCardContainer.className = 'single-deck-card display-page';
+    deckCardContainer.style.background = currentPalette.bg;
+    deckCardContainer.style.backgroundColor = currentPalette.bg;
+    deckCardContainer.style.color = currentPalette.text;
+
+    chroniclePageDisplay.textContent =
+        `${singleChronicleIndex} / ${compiledBookEntries.length}`;
+
+    const entry = compiledBookEntries[singleChronicleIndex - 1];
+
+    const parts = entry && Array.isArray(entry.text)
+        ? entry.text
+        : (entry ? [entry.text] : ['No data collected.']);
+
+    const header = document.createElement('div');
+    header.className = 'page-header-real';
+    header.style.cssText = `
+        color: ${currentPalette.text};
+        opacity: 0.7;
+        border-bottom: 1px solid rgba(0,0,0,0.15);
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+        font-weight: 600;
+    `;
+    header.textContent = currentTitle;
+
+    const body = document.createElement('div');
+    body.id = 'inner-deck-body';
+    body.className = 'page-body-real';
+    body.style.color = currentPalette.text;
+
+    body.appendChild(document.createTextNode(
+        `[ DAY ${singleChronicleIndex} ]\n\n`
+    ));
+
+    parts.forEach((part, index) => {
+        const paragraph = document.createElement('div');
+        paragraph.className = 'chronicle-part';
+        paragraph.style.cssText =
+            'white-space: pre-wrap; line-height: 1.6;';
+
+        paragraph.textContent =
+            typeof part === 'string' ? part : '';
+
+        body.appendChild(paragraph);
+
+        if (index < parts.length - 1) {
+            const divider = document.createElement('hr');
+            divider.className = 'entry-divider';
+            body.appendChild(divider);
+        }
+    });
+
+    transitionWrapper.append(header, body);
+}
+
 
     function applyCoverPreset(backgroundStyle, textureStyle){
         document.documentElement.style.setProperty('--cover-color', backgroundStyle.includes('gradient') ? '#222' : backgroundStyle);
@@ -1280,6 +1483,51 @@ if (toggleBtn) {
     initStudio();
     return {
         toggleFocusMode,
+        __testHistoryDateRendering() {
+    const originalEntries = compiledBookEntries.slice();
+
+    try {
+        compiledBookEntries.splice(
+            0,
+            compiledBookEntries.length,
+            {
+                date: "<b>TEST DATE</b>",
+                text: "Temporary security test"
+            }
+        );
+
+        updateHistoryUI();
+        updateMobileHistoryUI();
+
+        const desktopDate =
+            historyShelf?.querySelector(".receipt-date");
+
+        const mobileDate =
+            document.querySelector(
+                "#mobile-history-list .receipt-date"
+            );
+
+        return {
+            desktopPassed: !!desktopDate &&
+                desktopDate.textContent === "<b>TEST DATE</b>" &&
+                !desktopDate.querySelector("b"),
+
+            mobilePassed: !!mobileDate &&
+                mobileDate.textContent === "<b>TEST DATE</b>" &&
+                !mobileDate.querySelector("b")
+        };
+
+    } finally {
+        compiledBookEntries.splice(
+            0,
+            compiledBookEntries.length,
+            ...originalEntries
+        );
+
+        updateHistoryUI();
+        updateMobileHistoryUI();
+    }
+},
         toggleChronicleMode,
         cycleGourmetPageColor,
         applyCoverPreset,
@@ -2442,22 +2690,52 @@ window.populateHomeDashboard = async function() {
         if (minutesEl) minutesEl.textContent = todayData.focusMinutes || 0;
         if (tasksEl) tasksEl.textContent = todayData.tasks.length || 0;
     }
-    const homeTaskList = document.getElementById('home-task-list');
-    const homeGoalList = document.getElementById('home-goal-list');
-    
-    if (homeTaskList) {
-        const storedTasks = JSON.parse(localStorage.getItem('dashboard_tasks')) || [];
-        homeTaskList.innerHTML = storedTasks.length > 0 
-            ? storedTasks.map(t => `<li><span>${t}</span></li>`).join('')
-            : `<li><span style="color:#555; font-style:italic;">No tasks yet.</span></li>`;
-    }
+   const homeTaskList = document.getElementById("home-task-list");
+const homeGoalList = document.getElementById("home-goal-list");
 
-    if (homeGoalList) {
-        const storedGoals = JSON.parse(localStorage.getItem('dashboard_goals')) || [];
-        homeGoalList.innerHTML = storedGoals.length > 0 
-            ? storedGoals.map(g => `<li><span>🎯 ${g}</span></li>`).join('')
-            : `<li><span style="color:#555; font-style:italic;">No goals yet.</span></li>`;
+if (homeTaskList) {
+    const storedTasks = readStoredStringArray("dashboard_tasks");
+
+    homeTaskList.replaceChildren();
+
+    if (storedTasks.length > 0) {
+        storedTasks.forEach(task => {
+            const li = document.createElement("li");
+            const span = document.createElement("span");
+
+            span.textContent = task;
+            li.appendChild(span);
+            homeTaskList.appendChild(li);
+        });
+    } else {
+        const li = document.createElement("li");
+        li.textContent = "No tasks yet.";
+        li.style.cssText = "color:#555; font-style:italic;";
+        homeTaskList.appendChild(li);
     }
+}
+
+if (homeGoalList) {
+    const storedGoals = readStoredStringArray("dashboard_goals");
+
+    homeGoalList.replaceChildren();
+
+    if (storedGoals.length > 0) {
+        storedGoals.forEach(goal => {
+            const li = document.createElement("li");
+            const span = document.createElement("span");
+
+            span.textContent = `🎯 ${goal}`;
+            li.appendChild(span);
+            homeGoalList.appendChild(li);
+        });
+    } else {
+        const li = document.createElement("li");
+        li.textContent = "No goals yet.";
+        li.style.cssText = "color:#555; font-style:italic;";
+        homeGoalList.appendChild(li);
+    }
+}
 };
 
 // ==========================================
