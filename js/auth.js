@@ -455,3 +455,29 @@ window.handleLogout = async function() {
     await window.signOutUser();
     window.location.reload();
 };
+
+// ==========================================
+// AI — CONNECTION TEST
+// ==========================================
+
+window.testIllumAI = async function() {
+
+    console.log("Testing IlluminatEd AI...");
+
+    const { data, error } = await supabaseClient.functions.invoke(
+        'ai-generate',
+        {
+            body: {
+                message: 'Explain photosynthesis in two simple sentences.'
+            }
+        }
+    );
+
+    if (error) {
+        console.error("AI CONNECTION FAILED:", error);
+        return;
+    }
+
+    console.log("AI CONNECTION SUCCESS!");
+    console.log("AI RESPONSE:", data);
+};
