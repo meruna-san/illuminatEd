@@ -110,6 +110,26 @@
     <script src="ai/providers/cloudflare/cloudflare.js"></script>
     <script src="ai/core/ai.js"></script>
     <script src="ai/core/pdf-reader.js"></script>
+    <script>
+    window.MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']],
+            processEscapes: true
+        },
+        options: {
+            skipHtmlTags: [
+                'script', 'noscript', 'style',
+                'textarea', 'pre', 'code'
+            ]
+        }
+    };
+</script>
+
+<script
+    defer
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
     <script src="ai/ai-studio.js" defer></script>
     <script src="js/activity-tracker.js" defer></script>
     <script src="js/script.js" defer></script> 

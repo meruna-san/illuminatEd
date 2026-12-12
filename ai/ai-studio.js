@@ -689,12 +689,15 @@ function getChatMessages() {
     return root()?.querySelector("#ai-chat-messages");
 }
 
-function scrollChatToBottom() {
+function scrollChatToBottom(smooth = false) {
     const area = getChatMessages();
 
-    if (area) {
-        area.scrollTop = area.scrollHeight;
-    }
+    if (!area) return;
+
+    area.scrollTo({
+        top: area.scrollHeight,
+        behavior: smooth ? "smooth" : "auto"
+    });
 }
 
 function showChatWelcome() {
@@ -814,29 +817,82 @@ function renderMarkdown(text) {
 }
 
 
-function appendChatMessage(role, content, extraClass = "") {
+function revealChatResponse(element, content) {
+    const words = String(content ?? "").split(/(\s+)/);
+    let index = 0;
+    let displayed = "";
+
+    function revealNext() {
+        if (!element.isConnected) return;
+
+        const batch = words.slice(index, index + 3);
+        if (!batch.length) return;
+
+        displayed += batch.join("");
+        index += batch.length;
+
+        element.innerHTML = renderMarkdown(displayed);
+
+        scrollChatToBottom();
+
+        if (index < words.length) {
+            setTimeout(revealNext, 30);
+        } else if (window.MathJax?.typesetPromise) {
+            window.MathJax.typesetPromise([element]).catch(error => {
+                console.warn("MathJax rendering failed:", error);
+            });
+        }
+    }
+
+    revealNext();
+}
+
+function appendChatMessage(role, content, extraClass = "", animate = false) {
     const area = getChatMessages();
     if (!area) return null;
 
     area.querySelector(".nova-welcome")?.remove();
 
     const message = document.createElement("div");
-    message.className =
-        `nova-message nova-message-${role} ${extraClass}`.trim();
+    message.className = `nova-message nova-message-${role} ${extraClass}`.trim();
 
     const bubble = document.createElement("div");
     bubble.className = "nova-message-bubble";
 
-   if (role === "assistant") {
-    bubble.innerHTML = renderMarkdown(content);
-} else {
-    bubble.textContent = String(content ?? "");
-}
+    const isLoading = extraClass.includes("nova-message-loading");
+    const shouldAnimate = role === "assistant" && animate && !isLoading;
+
+    if (isLoading) {
+        const indicator = document.createElement("span");
+        indicator.className = "nova-thinking";
+
+        for (let i = 0; i < 3; i++) {
+            indicator.appendChild(document.createElement("span"));
+        }
+
+        bubble.appendChild(indicator);
+    } else if (role === "assistant" && !shouldAnimate) {
+        bubble.innerHTML = renderMarkdown(content);
+    } else if (role !== "assistant") {
+        bubble.textContent = String(content ?? "");
+    }
 
     message.appendChild(bubble);
     area.appendChild(message);
 
     scrollChatToBottom();
+
+    if (shouldAnimate) {
+        revealChatResponse(bubble, content);
+    } else if (
+        role === "assistant" &&
+        !isLoading &&
+        window.MathJax?.typesetPromise
+    ) {
+        window.MathJax.typesetPromise([bubble]).catch(error => {
+            console.warn("MathJax rendering failed:", error);
+        });
+    }
 
     return message;
 }
@@ -894,6 +950,9 @@ async function sendChatMessage() {
         return;
     }
 
+    input.value = "";
+input.style.height = "auto";
+
     if (
         !window.IllumAI ||
         typeof window.IllumAI.generate !== "function"
@@ -913,10 +972,10 @@ async function sendChatMessage() {
     const userBubble = appendChatMessage("user", prompt);
 
     const loadingBubble = appendChatMessage(
-        "assistant",
-        "Philenova is thinking...",
-        "nova-message-loading"
-    );
+    "assistant",
+    "",
+    "nova-message-loading"
+);
 
     try {
         const response = await window.IllumAI.generate({
@@ -937,12 +996,9 @@ async function sendChatMessage() {
 
         loadingBubble?.remove();
 
-        appendChatMessage("assistant", response.content);
+        appendChatMessage("assistant", response.content, "", true);
 
         updateChatHeader();
-
-        input.value = "";
-        input.style.height = "auto";
 
         if (historyOpen) {
             await loadConversationList();
@@ -951,7 +1007,6 @@ async function sendChatMessage() {
     } catch (error) {
         console.error("Philenova chat error:", error);
 
-        userBubble?.remove();
         loadingBubble?.remove();
 
         appendChatMessage(
