@@ -38,6 +38,7 @@ nav {
     backdrop-filter: blur(10px);
     position: relative;
     z-index: 100;
+    display: none;
 }
 .nav-brand { font-family: 'JetBrains Mono'; cursor: pointer; font-weight: bold; color: var(--accent); letter-spacing: 2px; }
 .nav-links { display: flex; gap: 2rem; }
