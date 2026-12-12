@@ -202,7 +202,7 @@ function renderWorkspace() {
 
                         <div>
                             <h2>Philenova</h2>
-                            <span id="nova-chat-title">Study Assistant</span>
+                            <span id="nova-chat-title">Your study companion</span>
                         </div>
                     </div>
 
@@ -700,28 +700,100 @@ function scrollChatToBottom(smooth = false) {
     });
 }
 
+
 function showChatWelcome() {
     const area = getChatMessages();
     if (!area) return;
 
     area.innerHTML = `
-        <div class="nova-welcome">
+        <section class="nova-welcome">
 
-            <span class="nova-welcome-star">✦</span>
+            <div class="nova-welcome-orbit" aria-hidden="true">
+                <span class="nova-orbit-star">✦</span>
+                <span class="nova-orbit-dot"></span>
+                <span class="nova-orbit-spark">✧</span>
+            </div>
 
             <span class="nova-welcome-label">
-                YOUR STUDY COMPANION
+                YOUR SPACE TO THINK, LEARN & EXPLORE
             </span>
 
-            <h2>What are we exploring today?</h2>
+            <h1>
+                A little clarity<br>
+                can change everything<span>.</span>
+            </h1>
 
-            <p>
-                Ask questions, untangle difficult concepts,
-                or just start with something you're curious about.
+            <p class="nova-welcome-description">
+                Whatever you're figuring out, let's work through it
+                together. Start with a question or choose a place to begin.
             </p>
 
-        </div>
+            <div class="nova-suggestions-heading">
+                <span>NOT SURE WHERE TO START?</span>
+                <span class="nova-suggestions-line"></span>
+            </div>
+
+            <div class="nova-suggestions">
+
+                <button class="nova-suggestion" data-nova-prompt="Explain a difficult concept to me in simple terms, step by step.">
+                    <span class="nova-suggestion-icon">✧</span>
+                    <span class="nova-suggestion-copy">
+                        <strong>Explain something</strong>
+                        <small>Make a difficult topic easier to understand.</small>
+                    </span>
+                    <span class="nova-suggestion-arrow">↗</span>
+                </button>
+
+                <button class="nova-suggestion" data-nova-prompt="Help me make a realistic study plan. Ask me what subjects and topics I need to cover.">
+                    <span class="nova-suggestion-icon">◷</span>
+                    <span class="nova-suggestion-copy">
+                        <strong>Plan my studying</strong>
+                        <small>Turn a pile of work into a clear plan.</small>
+                    </span>
+                    <span class="nova-suggestion-arrow">↗</span>
+                </button>
+
+                <button class="nova-suggestion" data-nova-prompt="Quiz me on a topic. First, ask me what subject and topic I want to practice.">
+                    <span class="nova-suggestion-icon">⌘</span>
+                    <span class="nova-suggestion-copy">
+                        <strong>Test my knowledge</strong>
+                        <small>Practice questions and check your understanding.</small>
+                    </span>
+                    <span class="nova-suggestion-arrow">↗</span>
+                </button>
+
+                <button class="nova-suggestion" data-nova-prompt="I have something on my mind and I'd like to think it through with you.">
+                    <span class="nova-suggestion-icon">☼</span>
+                    <span class="nova-suggestion-copy">
+                        <strong>Think it through</strong>
+                        <small>Explore an idea, ask questions, or get unstuck.</small>
+                    </span>
+                    <span class="nova-suggestion-arrow">↗</span>
+                </button>
+
+            </div>
+
+            <div class="nova-welcome-footer">
+                <span class="nova-footer-star">✦</span>
+                No perfect prompt needed. Just start somewhere.
+            </div>
+
+        </section>
     `;
+
+    area.querySelectorAll("[data-nova-prompt]").forEach(button => {
+        button.addEventListener("click", () => {
+            const input = root()?.querySelector("#ai-chat-input");
+
+            if (!input || isChatSending) return;
+
+            input.value = button.dataset.novaPrompt;
+            input.style.height = "auto";
+            input.style.height = Math.min(input.scrollHeight, 150) + "px";
+
+            sendChatMessage();
+        });
+    });
 
     updateChatHeader();
 }
@@ -922,15 +994,17 @@ function renderSavedMessages(messages) {
     scrollChatToBottom();
 }
 
+
 function updateChatHeader() {
     const title = root()?.querySelector("#nova-chat-title");
 
     if (title) {
         title.textContent = activeConversationId
             ? activeConversationTitle
-            : "Study Assistant";
+            : "Your study companion";
     }
 }
+
 
 
 // ==========================================
