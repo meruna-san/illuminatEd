@@ -493,8 +493,8 @@
 }
 
 #ai-studio-page.nova-mode .nova-header {
-    flex: 0 0 78px;
-    min-height: 78px;
+    flex: 0 0 70px;
+    min-height: 70px;
 
     display: flex;
     align-items: center;
@@ -813,7 +813,8 @@
     }
 
     #ai-studio-page.nova-mode .nova-composer-area {
-        padding: 0.8rem;
+        padding-top: 4px;
+        padding-bottom: 2px;
     }
 
     .nova-composer {
@@ -1462,134 +1463,83 @@
 
 
 /* ==========================================
-   PHILENOVA — CHAT EXPERIENCE ANIMATIONS
+   PHILENOVA — CONSOLIDATED DESKTOP UI
 ========================================== */
-
-.nova-message {
-    animation: nova-message-enter 0.32s ease both;
-    will-change: transform, opacity;
-}
-
-@keyframes nova-message-enter {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Animated thinking indicator */
-
-.nova-thinking {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 2px;
-}
-
-.nova-thinking span {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #D9AE54;
-    animation: nova-thinking-pulse 1.1s ease-in-out infinite;
-}
-
-.nova-thinking span:nth-child(2) {
-    animation-delay: 0.15s;
-}
-
-.nova-thinking span:nth-child(3) {
-    animation-delay: 0.3s;
-}
-
-@keyframes nova-thinking-pulse {
-    0%, 60%, 100% {
-        opacity: 0.35;
-        transform: translateY(0);
-    }
-
-    30% {
-        opacity: 1;
-        transform: translateY(-4px);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .nova-message,
-    .nova-thinking span {
-        animation: none;
-    }
-}
-
-
-/* ==========================================
-   PHILENOVA — DESKTOP UI REFINEMENT
-   ========================================== */
 
 /* CHAT CANVAS */
 
 #ai-studio-page.nova-mode .nova-messages {
-    padding: 2.5rem 2rem;
+    flex: 1 1 0;
+    min-height: 0;
+    align-items: stretch;
+    padding: 4rem 2rem 2rem;
+    overflow-y: auto;
     scroll-behavior: auto;
 }
+
+/* MESSAGE LAYOUT */
 
 #ai-studio-page.nova-mode .nova-message {
     width: 100%;
     max-width: 900px;
-    margin: 0 auto 1.5rem;
     flex-shrink: 0;
+    margin: 0 auto 1.5rem;
+    animation: novaMessageEnter .3s ease both;
 }
 
-#ai-studio-page.nova-mode .nova-message + .nova-message {
-    margin-top: 0;
+#ai-studio-page.nova-mode .nova-message-user {
+    justify-content: flex-end;
 }
 
-/* MESSAGE BUBBLES */
+#ai-studio-page.nova-mode .nova-message-assistant {
+    justify-content: flex-start;
+}
 
 #ai-studio-page.nova-mode .nova-message-bubble {
     max-width: min(82%, 740px);
     padding: 1.15rem 1.4rem;
     border-radius: 19px;
-    font-size: 0.94rem;
+    font-size: .94rem;
     line-height: 1.75;
-    letter-spacing: 0.005em;
+    letter-spacing: .005em;
+    overflow-wrap: anywhere;
 }
 
 #ai-studio-page.nova-mode .nova-message-user .nova-message-bubble {
+    color: #F1EEE5;
     background: linear-gradient(
         145deg,
-        rgba(255, 204, 0, 0.13),
-        rgba(255, 204, 0, 0.065)
+        rgba(255, 204, 0, .13),
+        rgba(255, 204, 0, .065)
     );
-    border-color: rgba(255, 204, 0, 0.22);
+    border: 1px solid rgba(255, 204, 0, .22);
     border-bottom-right-radius: 6px;
 }
 
 #ai-studio-page.nova-mode .nova-message-assistant .nova-message-bubble {
-    background: rgba(255, 255, 255, 0.035);
-    border-color: rgba(255, 255, 255, 0.075);
+    color: #ccc;
+    background: rgba(255, 255, 255, .035);
+    border: 1px solid rgba(255, 255, 255, .075);
     border-bottom-left-radius: 6px;
 }
 
 /* RESPONSE TYPOGRAPHY */
 
 #ai-studio-page.nova-mode .nova-message-assistant .nova-message-bubble p {
-    margin: 0 0 0.85rem;
+    margin: 0 0 .85rem;
     line-height: 1.8;
+}
+
+#ai-studio-page.nova-mode .nova-message-assistant .nova-message-bubble p:last-child {
+    margin-bottom: 0;
 }
 
 #ai-studio-page.nova-mode .nova-message-assistant .nova-message-bubble h1,
 #ai-studio-page.nova-mode .nova-message-assistant .nova-message-bubble h2,
 #ai-studio-page.nova-mode .nova-message-assistant .nova-message-bubble h3 {
-    color: var(--text-primary, #f1f1f1);
-    margin: 1.5rem 0 0.65rem;
+    color: #F1EEE5;
+    margin: 1.5rem 0 .65rem;
     line-height: 1.4;
-    letter-spacing: -0.35px;
 }
 
 #ai-studio-page.nova-mode .nova-message-assistant .nova-message-bubble h1 {
@@ -1606,12 +1556,12 @@
 
 #ai-studio-page.nova-mode .nova-message-assistant .nova-message-bubble ul,
 #ai-studio-page.nova-mode .nova-message-assistant .nova-message-bubble ol {
-    margin: 0.65rem 0 1rem;
+    margin: .65rem 0 1rem;
     padding-left: 1.5rem;
 }
 
 #ai-studio-page.nova-mode .nova-message-assistant .nova-message-bubble li {
-    margin-bottom: 0.45rem;
+    margin-bottom: .45rem;
     line-height: 1.7;
 }
 
@@ -1620,230 +1570,34 @@
     font-weight: 650;
 }
 
-#ai-studio-page.nova-mode .nova-message-assistant .nova-message-bubble blockquote {
-    margin: 1rem 0;
-    padding: 0.7rem 1rem;
-    border-left: 2px solid var(--accent, #ffcc00);
-    background: rgba(255, 204, 0, 0.045);
-    color: var(--text-muted, #aaa);
-    border-radius: 0 8px 8px 0;
-}
-
 #ai-studio-page.nova-mode .nova-message-assistant .nova-message-bubble pre {
     padding: 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    overflow-x: auto;
+    white-space: pre-wrap;
+    border: 1px solid rgba(255, 255, 255, .08);
     border-radius: 12px;
-    background: rgba(0, 0, 0, 0.28);
-    line-height: 1.65;
+    background: rgba(0, 0, 0, .28);
 }
 
 #ai-studio-page.nova-mode .nova-message-assistant .nova-message-bubble code {
     font-family: "JetBrains Mono", monospace;
-    font-size: 0.84em;
+    font-size: .84em;
 }
 
 #ai-studio-page.nova-mode .nova-message-assistant .nova-message-bubble :not(pre) > code {
-    padding: 0.15rem 0.4rem;
+    padding: .15rem .4rem;
     border-radius: 5px;
-    background: rgba(255, 204, 0, 0.08);
-    color: var(--accent, #ffcc00);
+    background: rgba(255, 204, 0, .08);
+    color: #E8BC32;
 }
 
 /* WELCOME SCREEN */
 
 #ai-studio-page.nova-mode .nova-welcome {
-    max-width: 720px;
-    padding: 2rem;
-}
-
-#ai-studio-page.nova-mode .nova-welcome-star {
-    font-size: 2.8rem;
-    margin-bottom: 1.5rem;
-    text-shadow: 0 0 30px rgba(255, 204, 0, 0.2);
-}
-
-#ai-studio-page.nova-mode .nova-welcome-label {
-    letter-spacing: 2.5px;
-    font-size: 0.68rem;
-}
-
-#ai-studio-page.nova-mode .nova-welcome h2 {
-    font-size: 2.25rem;
-    line-height: 1.3;
-    letter-spacing: -1px;
-}
-
-#ai-studio-page.nova-mode .nova-welcome p {
-    max-width: 500px;
-    font-size: 0.95rem;
-    line-height: 1.85;
-}
-
-/* COMPOSER */
-
-#ai-studio-page.nova-mode .nova-composer-area {
-    padding: 1.4rem 2rem 1rem;
-}
-
-#ai-studio-page.nova-mode .nova-composer {
-    max-width: 900px;
-    min-height: 76px;
-    padding: 15px 16px 15px 21px;
-    gap: 15px;
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.045);
-    border-color: rgba(255, 255, 255, 0.09);
-    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.12);
-}
-
-#ai-studio-page.nova-mode .nova-composer:focus-within {
-    border-color: rgba(255, 204, 0, 0.42);
-    box-shadow:
-        0 0 0 3px rgba(255, 204, 0, 0.045),
-        0 8px 35px rgba(0, 0, 0, 0.14);
-}
-
-#ai-studio-page.nova-mode .nova-composer textarea {
-    font-size: 0.95rem;
-    line-height: 1.7;
-    padding: 0.3rem 0;
-}
-
-#ai-studio-page.nova-mode #ai-chat-send {
-    width: 44px;
-    height: 44px;
-    border-radius: 14px;
-    box-shadow: 0 3px 12px rgba(255, 204, 0, 0.12);
-}
-
-#ai-studio-page.nova-mode #ai-chat-send:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 18px rgba(255, 204, 0, 0.2);
-}
-
-#ai-studio-page.nova-mode .nova-disclaimer {
-    margin-top: 0.85rem;
-    font-size: 0.7rem;
-    letter-spacing: 0.1px;
-}
-
-/* HEADER */
-
-#ai-studio-page.nova-mode .nova-header {
-    padding: 0 2.5rem;
-    background: rgba(12, 12, 12, 0.72);
-    border-bottom-color: rgba(255, 255, 255, 0.065);
-}
-
-#ai-studio-page.nova-mode .nova-symbol {
-    box-shadow: 0 0 22px rgba(255, 204, 0, 0.07);
-}
-
-#ai-studio-page.nova-mode .nova-identity h2 {
-    letter-spacing: -0.5px;
-}
-
-#ai-studio-page.nova-mode .nova-identity span {
-    font-size: 0.72rem;
-    letter-spacing: 0.2px;
-}
-
-#ai-studio-page.nova-mode .nova-icon-button {
-    border-radius: 13px;
-    background: rgba(255, 255, 255, 0.025);
-}
-
-#ai-studio-page.nova-mode .nova-icon-button:hover {
-    background: rgba(255, 204, 0, 0.07);
-}
-
-/* HISTORY PANEL */
-
-#ai-studio-page.nova-mode .nova-history-panel {
-    width: 320px;
-    padding: 1.5rem 1.2rem;
-    gap: 1.3rem;
-    background: rgba(17, 17, 17, 0.97);
-    border-right-color: rgba(255, 255, 255, 0.08);
-    box-shadow: 16px 0 45px rgba(0, 0, 0, 0.25);
-}
-
-#ai-studio-page.nova-mode .nova-history-heading {
-    padding: 0 0.2rem 1rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-#ai-studio-page.nova-mode .nova-history-item {
-    padding: 0.75rem;
-    border-radius: 13px;
-}
-
-#ai-studio-page.nova-mode .nova-history-item:hover,
-#ai-studio-page.nova-mode .nova-history-item.active {
-    background: rgba(255, 255, 255, 0.055);
-    border-color: rgba(255, 204, 0, 0.13);
-}
-
-#ai-studio-page.nova-mode .nova-history-title {
-    font-size: 0.86rem;
-    line-height: 1.5;
-}
-
-#ai-studio-page.nova-mode .nova-history-actions {
-    margin-top: 0.65rem;
-    gap: 0.4rem;
-}
-
-#ai-studio-page.nova-mode .nova-history-actions button {
-    padding: 0.35rem 0.65rem;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.025);
-}
-
-/* MENU */
-
-#ai-studio-page.nova-mode .nova-menu-panel {
-    top: 68px;
-    right: 2.5rem;
-    width: 220px;
-    padding: 0.5rem;
-    border-color: rgba(255, 255, 255, 0.1);
-    background: rgba(19, 19, 19, 0.97);
-    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.3);
-}
-
-#ai-studio-page.nova-mode .nova-menu-panel button {
-    padding: 0.85rem 0.9rem;
-    border-radius: 10px;
-}
-
-/* FOCUS STATES */
-
-#ai-studio-page.nova-mode button:focus-visible {
-    outline: 2px solid rgba(255, 204, 0, 0.75);
-    outline-offset: 3px;
-}
-
-/* REDUCED MOTION */
-
-@media (prefers-reduced-motion: reduce) {
-    #ai-studio-page.nova-mode .nova-message,
-    #ai-studio-page.nova-mode .nova-history-panel,
-    #ai-studio-page.nova-mode .nova-menu-panel {
-        animation: none;
-    }
-}
-
-
-/* ==========================================
-   PHILENOVA — WELCOME EXPERIENCE
-========================================== */
-
-#ai-studio-page.nova-mode .nova-welcome {
     position: relative;
-    width: min(100%, 760px);
+    width: min(100%, 680px);
     margin: auto;
-    padding: 54px 24px 42px;
+    padding: 18px 20px 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1856,30 +1610,33 @@
 
 #ai-studio-page.nova-mode .nova-welcome-orbit {
     position: relative;
-    width: 76px;
-    height: 76px;
-    margin-bottom: 27px;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 17px;
     display: grid;
     place-items: center;
     border: 1px solid rgba(245, 201, 40, .2);
     border-radius: 50%;
-    background:
-        radial-gradient(circle, rgba(245, 201, 40, .13), transparent 68%);
+    background: radial-gradient(
+        circle,
+        rgba(245, 201, 40, .13),
+        transparent 68%
+    );
     box-shadow: 0 0 45px rgba(245, 201, 40, .07);
 }
 
 #ai-studio-page.nova-mode .nova-orbit-star {
     color: #F5C928;
-    font-size: 34px;
+    font-size: 25px;
     text-shadow: 0 0 22px rgba(245, 201, 40, .45);
 }
 
 #ai-studio-page.nova-mode .nova-orbit-dot {
     position: absolute;
-    width: 7px;
-    height: 7px;
-    top: 8px;
-    right: 10px;
+    width: 5px;
+    height: 5px;
+    top: 5px;
+    right: 7px;
     border-radius: 50%;
     background: #F5C928;
     box-shadow: 0 0 12px rgba(245, 201, 40, .8);
@@ -1887,29 +1644,29 @@
 
 #ai-studio-page.nova-mode .nova-orbit-spark {
     position: absolute;
-    left: -10px;
-    bottom: 10px;
+    left: -7px;
+    bottom: 7px;
     color: #E8D89B;
-    font-size: 17px;
+    font-size: 13px;
 }
 
 /* Welcome typography */
 
 #ai-studio-page.nova-mode .nova-welcome-label {
     color: #D0AD3E;
-    font-size: .66rem;
+    font-size: .58rem;
     font-weight: 700;
     letter-spacing: .2em;
-    margin-bottom: 17px;
+    margin-bottom: 11px;
 }
 
 #ai-studio-page.nova-mode .nova-welcome h1 {
     margin: 0;
     color: #F3F0E7;
     font-family: "Playfair Display", Georgia, serif;
-    font-size: clamp(2.3rem, 4.3vw, 3.35rem);
+    font-size: clamp(2rem, 3.3vw, 2.65rem);
     font-weight: 500;
-    line-height: 1.13;
+    line-height: 1.12;
     letter-spacing: -.045em;
 }
 
@@ -1918,23 +1675,23 @@
 }
 
 #ai-studio-page.nova-mode .nova-welcome-description {
-    max-width: 490px;
-    margin: 17px 0 38px;
+    max-width: 440px;
+    margin: 11px 0 22px;
     color: #A9A79E;
-    font-size: .94rem;
-    line-height: 1.8;
+    font-size: .84rem;
+    line-height: 1.6;
 }
 
-/* Suggestion section */
+/* Suggested prompts */
 
 #ai-studio-page.nova-mode .nova-suggestions-heading {
     width: 100%;
     display: flex;
     align-items: center;
     gap: 14px;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
     color: #89877D;
-    font-size: .63rem;
+    font-size: .57rem;
     font-weight: 700;
     letter-spacing: .16em;
     text-align: left;
@@ -1950,27 +1707,24 @@
     width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 9px;
 }
 
 #ai-studio-page.nova-mode .nova-suggestion {
     min-width: 0;
-    min-height: 94px;
+    min-height: 75px;
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 17px;
+    gap: 10px;
+    padding: 12px;
     border: 1px solid rgba(255, 255, 255, .075);
-    border-radius: 15px;
+    border-radius: 13px;
     background: rgba(255, 255, 255, .025);
     color: #F1EEE4;
     text-align: left;
     cursor: pointer;
-    transition:
-        background .22s ease,
-        border-color .22s ease,
-        transform .22s ease,
-        box-shadow .22s ease;
+    transition: background .22s ease, border-color .22s ease,
+                transform .22s ease, box-shadow .22s ease;
 }
 
 #ai-studio-page.nova-mode .nova-suggestion:hover {
@@ -1980,22 +1734,17 @@
     box-shadow: 0 9px 28px rgba(0, 0, 0, .15);
 }
 
-#ai-studio-page.nova-mode .nova-suggestion:focus-visible {
-    outline: 2px solid #E8BC32;
-    outline-offset: 3px;
-}
-
 #ai-studio-page.nova-mode .nova-suggestion-icon {
-    width: 39px;
-    height: 39px;
-    flex: 0 0 39px;
+    width: 33px;
+    height: 33px;
+    flex: 0 0 33px;
     display: grid;
     place-items: center;
     border: 1px solid rgba(231, 190, 54, .17);
-    border-radius: 12px;
+    border-radius: 10px;
     background: rgba(231, 190, 54, .075);
     color: #E9C34A;
-    font-size: 1.25rem;
+    font-size: 1rem;
 }
 
 #ai-studio-page.nova-mode .nova-suggestion-copy {
@@ -2008,20 +1757,20 @@
 
 #ai-studio-page.nova-mode .nova-suggestion-copy strong {
     color: #EAE7DD;
-    font-size: .84rem;
+    font-size: .78rem;
     font-weight: 600;
 }
 
 #ai-studio-page.nova-mode .nova-suggestion-copy small {
     color: #929087;
-    font-size: .72rem;
-    line-height: 1.5;
+    font-size: .66rem;
+    line-height: 1.4;
 }
 
 #ai-studio-page.nova-mode .nova-suggestion-arrow {
     align-self: flex-start;
     color: #81764F;
-    font-size: .9rem;
+    font-size: .78rem;
     transition: color .2s ease, transform .2s ease;
 }
 
@@ -2030,20 +1779,221 @@
     transform: translate(2px, -2px);
 }
 
+#ai-studio-page.nova-mode .nova-suggestion:focus-visible {
+    outline: 2px solid #E8BC32;
+    outline-offset: 3px;
+}
+
 /* Welcome footer */
 
 #ai-studio-page.nova-mode .nova-welcome-footer {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-top: 27px;
+    margin-top: 17px;
     color: #77756D;
-    font-size: .72rem;
+    font-size: .66rem;
 }
 
 #ai-studio-page.nova-mode .nova-footer-star {
     color: #D6B13B;
     font-size: .9rem;
+}
+
+/* COMPOSER */
+
+#ai-studio-page.nova-mode .nova-composer-area {
+    flex: 0 0 auto;
+    padding: none;
+    background: transparent;
+    border: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+#ai-studio-page.nova-mode .nova-composer {
+    width: min(100%, 720px);
+    min-height: 54px;
+    margin: 0 auto;
+    padding: 7px 9px 7px 17px;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 22px;
+    background: #1C1C19;
+    box-shadow: 0 5px 22px rgba(0, 0, 0, .16);
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+#ai-studio-page.nova-mode .nova-composer:focus-within {
+    border-color: rgba(232, 188, 50, .4);
+    box-shadow: 0 0 0 3px rgba(232, 188, 50, .055),
+                0 8px 28px rgba(0, 0, 0, .2);
+}
+
+#ai-studio-page.nova-mode #ai-chat-input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    max-height: 130px;
+    padding: 8px 0;
+    resize: none;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #F1EEE5;
+    font: inherit;
+    font-size: .88rem;
+    line-height: 1.5;
+}
+
+#ai-studio-page.nova-mode #ai-chat-input::placeholder {
+    color: #85837B;
+    opacity: 1;
+}
+
+#ai-studio-page.nova-mode #ai-chat-send {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 50%;
+    background: #F5C928;
+    cursor: pointer;
+    transition: transform .2s ease, background .2s ease, opacity .2s ease;
+}
+
+#ai-studio-page.nova-mode #ai-chat-send:hover {
+    transform: scale(1.06);
+    background: #FFDA50;
+}
+
+#ai-studio-page.nova-mode #ai-chat-send:disabled {
+    opacity: .55;
+    cursor: wait;
+    transform: none;
+}
+
+#ai-studio-page.nova-mode #ai-chat-send img {
+    width: 18px;
+    height: 18px;
+    filter: brightness(0);
+}
+
+#ai-studio-page.nova-mode .nova-disclaimer {
+    margin: 7px auto 0;
+    color: #77756D;
+    font-size: .63rem;
+    text-align: center;
+}
+
+#ai-studio-page.nova-mode .ai-back-button {
+    margin-top: 5px;
+}
+
+/* HEADER */
+
+#ai-studio-page.nova-mode .nova-header {
+    padding: 0 2.5rem;
+    background: rgba(12, 12, 12, .72);
+    border-bottom-color: rgba(255, 255, 255, .065);
+}
+
+#ai-studio-page.nova-mode .nova-symbol {
+    box-shadow: 0 0 22px rgba(255, 204, 0, .07);
+}
+
+#ai-studio-page.nova-mode .nova-icon-button {
+    border-radius: 13px;
+    background: rgba(255, 255, 255, .025);
+}
+
+#ai-studio-page.nova-mode .nova-icon-button:hover {
+    background: rgba(255, 204, 0, .07);
+}
+
+/* HISTORY PANEL */
+
+#ai-studio-page.nova-mode .nova-history-panel {
+    width: 320px;
+    padding: 1.5rem 1.2rem;
+    gap: 1.3rem;
+    background: rgba(17, 17, 17, .97);
+    border-right-color: rgba(255, 255, 255, .08);
+    box-shadow: 16px 0 45px rgba(0, 0, 0, .25);
+}
+
+#ai-studio-page.nova-mode .nova-history-heading {
+    padding: 0 0 .9rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .07);
+}
+
+#ai-studio-page.nova-mode .nova-history-item {
+    padding: .75rem;
+    border-radius: 13px;
+}
+
+#ai-studio-page.nova-mode .nova-history-item:hover,
+#ai-studio-page.nova-mode .nova-history-item.active {
+    background: rgba(255, 255, 255, .055);
+    border-color: rgba(255, 204, 0, .13);
+}
+
+#ai-studio-page.nova-mode .nova-history-title {
+    font-size: .86rem;
+    line-height: 1.5;
+}
+
+/* MENU */
+
+#ai-studio-page.nova-mode .nova-menu-panel {
+    top: 68px;
+    right: 2.5rem;
+    width: 220px;
+    padding: .5rem;
+    border-color: rgba(255, 255, 255, .1);
+    background: rgba(19, 19, 19, .97);
+    box-shadow: 0 16px 45px rgba(0, 0, 0, .3);
+}
+
+#ai-studio-page.nova-mode .nova-menu-panel button {
+    padding: .85rem .9rem;
+    border-radius: 10px;
+}
+
+/* NEW CHAT BUTTON */
+
+#ai-studio-page.nova-mode .nova-new-chat {
+    padding: .65rem 1rem;
+    border: 1px solid rgba(255, 204, 0, .25);
+    border-radius: 12px;
+    background: rgba(255, 204, 0, .08);
+    color: #ffcc00;
+    font: inherit;
+    font-size: .78rem;
+    cursor: pointer;
+}
+
+#ai-studio-page.nova-mode .nova-new-chat:hover {
+    background: rgba(255, 204, 0, .15);
+}
+
+/* ANIMATIONS */
+
+@keyframes novaMessageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes novaWelcomeEnter {
@@ -2054,5 +2004,56 @@
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+.nova-thinking {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 2px;
+}
+
+.nova-thinking span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #D9AE54;
+    animation: novaThinkingPulse 1.1s ease-in-out infinite;
+}
+
+.nova-thinking span:nth-child(2) {
+    animation-delay: .15s;
+}
+
+.nova-thinking span:nth-child(3) {
+    animation-delay: .3s;
+}
+
+@keyframes novaThinkingPulse {
+    0%, 60%, 100% {
+        opacity: .35;
+        transform: translateY(0);
+    }
+    30% {
+        opacity: 1;
+        transform: translateY(-4px);
+    }
+}
+
+/* ACCESSIBILITY */
+
+#ai-studio-page.nova-mode button:focus-visible {
+    outline: 2px solid rgba(255, 204, 0, .75);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #ai-studio-page.nova-mode .nova-message,
+    #ai-studio-page.nova-mode .nova-welcome,
+    #ai-studio-page.nova-mode .nova-history-panel,
+    #ai-studio-page.nova-mode .nova-menu-panel,
+    .nova-thinking span {
+        animation: none;
     }
 }
