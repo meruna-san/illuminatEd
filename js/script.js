@@ -1866,8 +1866,6 @@ document.head.appendChild(sleepStyle);
 
     window.addEventListener('resize', resizeCanvas);
 
-    /* REVEAL ON SCROLL */
-
     const revealElements = page.querySelectorAll(
         '.landing-section-heading, .landing-feature, ' +
         '.landing-intro > p, .landing-philosophy, .landing-final'
@@ -1886,7 +1884,6 @@ document.head.appendChild(sleepStyle);
         revealElements.forEach(element => observer.observe(element));
     }
 
-    /* SMOOTH INTERNAL NAVIGATION */
 
     page.querySelectorAll('a[href^="#"]').forEach(link => {
         link.addEventListener('click', event => {
@@ -1901,8 +1898,6 @@ document.head.appendChild(sleepStyle);
             });
         });
     });
-
-    /* CLEANUP WHEN VISITOR ENTERS THE APP */
 
     window.__stopLandingStars = function() {
         if (animationFrame) {
