@@ -1385,4 +1385,328 @@ body.app-active #main-content {
     }
 }
 
+/* =========================================
+   ILLUMINATED — MOBILE VISUAL REFINEMENT
+   Keeps desktop identity on smaller screens
+========================================= */
+
+    .landing-page {
+        overflow: hidden;
+    }
+
+    /* HERO */
+
+    .landing-hero {
+        min-height: 90svh;
+        padding: 105px 22px 100px;
+    }
+
+    .landing-hero-content {
+        width: 100%;
+        max-width: 600px;
+    }
+
+    .landing-hero-glow {
+        width: 120vw;
+        height: 420px;
+        opacity: .8;
+    }
+
+    .landing-title {
+        font-size: clamp(2.8rem, 12vw, 4.5rem);
+        letter-spacing: 2px;
+    }
+
+    .landing-description {
+        max-width: 480px;
+        font-size: .9rem;
+        line-height: 1.85;
+    }
+
+    .landing-actions {
+        flex-direction: column;
+        gap: 19px;
+    }
+
+    .landing-primary {
+        width: 100%;
+        max-width: 320px;
+        min-height: 52px;
+    }
+
+    .landing-hero-footnote {
+        margin-top: 38px;
+        line-height: 2;
+        font-size: .52rem;
+    }
+
+    .landing-hero-constellation {
+        width: 220px;
+        right: -25px;
+        bottom: 12px;
+        opacity: .35;
+    }
+
+    .landing-orbit.orbit-one {
+        width: 400px;
+        height: 400px;
+    }
+
+    .landing-orbit.orbit-two {
+        width: 550px;
+        height: 550px;
+    }
+
+    /* INTRO */
+
+    .landing-intro {
+        padding: 100px 25px;
+    }
+
+    .landing-section-heading {
+        margin-bottom: 32px;
+    }
+
+    .landing-section-heading h2 {
+        font-size: clamp(2rem, 8vw, 3rem);
+    }
+
+    .landing-intro > p {
+        font-size: .92rem;
+        line-height: 1.9;
+    }
+
+    /* FEATURES */
+
+    .landing-features {
+        padding: 75px 17px 100px;
+    }
+
+    .landing-feature-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .landing-feature,
+    .landing-feature-large {
+        grid-column: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 21px;
+        padding: 25px 22px;
+        border-radius: 21px;
+        background:
+            radial-gradient(
+                ellipse at top right,
+                rgba(255,204,0,.045),
+                transparent 65%
+            ),
+            linear-gradient(
+                145deg,
+                rgba(255,255,255,.045),
+                rgba(255,255,255,.012)
+            );
+    }
+
+    .landing-feature h3,
+    .landing-feature > h3 {
+        font-size: 1.55rem;
+        margin: 13px 0 10px;
+    }
+
+    .landing-feature p {
+        font-size: .86rem;
+        line-height: 1.8;
+    }
+
+    .landing-demo {
+        padding: 19px;
+        border-radius: 17px;
+    }
+
+    .landing-demo-time {
+        font-size: 2.8rem;
+    }
+
+    .landing-task-demo,
+    .landing-journal-demo,
+    .landing-opportunity-demo,
+    .landing-progress-demo {
+        margin-top: 0;
+    }
+
+    .landing-constellation-demo {
+        padding: 8px 0;
+    }
+
+    .landing-constellation-demo svg {
+        max-height: 180px;
+    }
+
+    .landing-progress-bars {
+        gap: 5px;
+    }
+
+    /* AI STUDIO */
+
+    .landing-ai-section {
+        padding: 85px 18px;
+    }
+
+    .landing-ai-inner {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        max-width: 560px;
+    }
+
+    .landing-ai-copy h2 {
+        font-size: clamp(2.15rem, 8vw, 3rem);
+        margin: 18px 0 15px;
+    }
+
+    .landing-ai-copy > p {
+        font-size: .9rem;
+        line-height: 1.85;
+    }
+
+    .landing-ai-tools {
+        gap: 10px;
+        margin-top: 24px;
+    }
+
+    .landing-ai-tool {
+        padding: 12px;
+    }
+
+    .landing-ai-button {
+        max-width: none;
+        margin-top: 25px;
+    }
+
+    .landing-ai-preview {
+        padding: 19px;
+        border-radius: 19px;
+    }
+
+    .landing-ai-chat {
+        margin: 23px 0 19px;
+    }
+
+    .landing-ai-message {
+        max-width: 94%;
+        font-size: .76rem;
+    }
+
+    .landing-ai-preview-footer {
+        font-size: .43rem;
+    }
+
+    /* PHILOSOPHY */
+
+    .landing-philosophy {
+        padding: 105px 25px;
+    }
+
+    .landing-philosophy h2 {
+        font-size: clamp(2.15rem, 8vw, 3.2rem);
+    }
+
+    .landing-philosophy p {
+        font-size: .9rem;
+    }
+
+    /* FINAL CTA */
+
+    .landing-final {
+        padding: 100px 22px 70px;
+        background:
+            radial-gradient(
+                ellipse at 50% 30%,
+                rgba(255,204,0,.045),
+                transparent 65%
+            ),
+            linear-gradient(
+                to bottom,
+                transparent,
+                rgba(255,204,0,.025)
+            );
+    }
+
+    .landing-final-orb {
+        width: 340px;
+        height: 230px;
+        top: 20%;
+        opacity: .8;
+    }
+
+    .landing-final h2 {
+        font-size: clamp(2.2rem, 8vw, 3.3rem);
+    }
+
+    .landing-final > p {
+        font-size: .9rem;
+        line-height: 1.85;
+    }
+
+    .landing-final .landing-primary {
+        margin-top: 28px;
+    }
+
+    .landing-footer-note {
+        margin-top: 55px;
+        font-size: .49rem;
+        line-height: 2;
+    }
+
+@media (max-width: 420px) {
+
+    .landing-hero {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .landing-eyebrow {
+        font-size: .55rem;
+        letter-spacing: 1.5px;
+        padding: 9px 12px;
+    }
+
+    .landing-title {
+        font-size: clamp(2.55rem, 11.5vw, 3.4rem);
+    }
+
+    .landing-feature,
+    .landing-feature-large {
+        padding: 22px 18px;
+    }
+
+    .landing-ai-section {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .landing-ai-preview {
+        padding: 15px;
+    }
+
+    .landing-ai-preview-tools span {
+        font-size: .43rem;
+        padding: 7px;
+    }
+
+    .landing-ai-preview-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .landing-demo-top,
+    .landing-demo-bottom {
+        font-size: .48rem;
+    }
+
+    .landing-footer-note {
+        letter-spacing: 1px;
+    }
+}
 }

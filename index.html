@@ -159,26 +159,7 @@
     <!-- =========================================
      INTRO / LOADING SCREEN
      ========================================= -->
-<div id="intro-screen" class="intro-screen">
-    <div class="intro-stage">
-        <div class="intro-bulb-wrap">
-            <img src="assets/logos/lightbulb-glow.svg" alt="" class="intro-bulb">
-        </div>
-        <div class="intro-word">
-            <span class="intro-letter">l</span>
-            <span class="intro-letter">l</span>
-            <span class="intro-letter">u</span>
-            <span class="intro-letter">m</span>
-            <span class="intro-letter">i</span>
-            <span class="intro-letter">n</span>
-            <span class="intro-letter">a</span>
-            <span class="intro-letter">t</span>
-            <span class="intro-letter">E</span>
-            <span class="intro-letter">d</span>
-        </div>
-    </div>
-    <p class="intro-tagline">Turn your consistency into a constellation.</p>
-</div>
+
     <div class="bg-gradient"></div>
 
     <div id="time-limit-drawer">
@@ -275,154 +256,387 @@
     </div>
 </section>
 
-<section id="story-page" class="page active">
-    <canvas id="story-stars"></canvas>
 
-    <section class="story-section" data-align="center">
-    <div class="story-inner">
-        <h1 class="story-logo reveal">IlluminatEd</h1>
-        <p class="story-tagline reveal">Turn your consistency into a constellation.</p>
-        <div class="story-scroll-hint reveal">scroll ↓</div>
-    </div>
-</section>
-    <section class="story-section" data-align="center">
-        <div class="story-inner">
-            <p class="story-label reveal">๋࣭ ⭑ the problem ๋࣭ ⭑</p>
-            <p class="story-big reveal">You don't need another study app.</p>
-            <p class="story-big reveal story-delay-1">You need a reason to keep showing up.</p>
-            <p class="story-small reveal story-delay-2">Spoiler: the problem was never you.</p>
-        </div>
-    </section>
+<section id="story-page" class="page active landing-page">
+    <canvas id="story-stars" aria-hidden="true"></canvas>
 
-    <section class="story-section" data-align="center">
-        <div class="story-inner">
-            <p class="story-label reveal">๋࣭ ⭑ the shift ๋࣭ ⭑</p>
-            <p class="story-big reveal">What if showing up felt like building something?</p>
-            <p class="story-small reveal story-delay-1">Not tracking. <em>Building.</em></p>
-        </div>
-    </section>
+    <!-- HERO -->
+    <section class="landing-hero">
+        <div class="landing-hero-glow"></div>
 
-    <section class="story-section story-evidence" data-align="center">
-        <div class="story-inner">
-            <p class="story-label reveal">๋࣭ ⭑ the evidence ๋࣭ ⭑</p>
-            <p class="story-big reveal">We didn't guess. We read the papers.</p>
-            <p class="story-small reveal story-delay-1">Tap a card to see the research behind it.</p>
-            <div class="evidence-grid reveal story-delay-2" id="evidence-grid"></div>
-        </div>
-    </section>
+        <div class="landing-hero-content">
+            <span class="landing-eyebrow">
+                <span class="landing-status-dot"></span>
+                YOUR SPACE TO SHOW UP
+            </span>
 
-   <!-- Interactive Previews -->
-<section class="story-section story-previews" data-align="center">
-    <div class="story-inner">
-        <p class="story-label reveal">๋࣭ ⭑ inside the app ๋࣭ ⭑</p>
-        <p class="story-big reveal">A little sneak peek.</p>
-        <p class="story-small reveal story-delay-1">The real one is better.</p>
+            <h1 class="landing-title">Illuminat<span>Ed</span></h1>
 
-        <!-- 01 · TIMER -->
-        <div class="preview-card preview-left reveal" data-preview="timer">
-            <div class="preview-text">
-                <div class="preview-num">01</div>
-                <div class="preview-title">A timer that respects your brain</div>
-                <div class="preview-desc">25 minutes. One task. Then a break. Small windows, real progress.</div>
+            <p class="landing-tagline">
+                Turn your consistency into a constellation.
+            </p>
+
+            <p class="landing-description">
+                A study space built around more than getting things done.
+                Focus, reflect, discover opportunities, and watch your
+                progress become something you can actually see.
+            </p>
+
+            <div class="landing-actions">
+                <button class="landing-primary" onclick="enterTryMode()">
+                    EXPLORE ILLUMINATED <span>↗</span>
+                </button>
+                <a href="#landing-features" class="landing-secondary">
+                    DISCOVER THE FEATURES ↓
+                </a>
             </div>
-            <div class="preview-visual">
-                <div class="mini-timer">
-                    <div class="mini-timer-mode">FOCUS</div>
-                    <div class="mini-timer-display" id="preview-timer-display">25:00</div>
-                    <div class="mini-timer-bar"><div class="mini-timer-bar-fill" id="preview-timer-fill"></div></div>
+
+            <div class="landing-hero-footnote">
+                FREE FOREVER <span>✦</span> BUILT BY A STUDENT, FOR STUDENTS
+            </div>
+        </div>
+
+        <div class="landing-orbit orbit-one"></div>
+        <div class="landing-orbit orbit-two"></div>
+
+        <div class="landing-hero-constellation" aria-hidden="true">
+            <svg viewBox="0 0 400 220">
+                <path d="M45 150 L125 55 L210 115 L285 35 L360 130"
+                    fill="none" stroke="rgba(255,204,0,.35)"
+                    stroke-width="1.2"/>
+                <g fill="#ffcc00">
+                    <circle cx="45" cy="150" r="3"/>
+                    <circle cx="125" cy="55" r="4"/>
+                    <circle cx="210" cy="115" r="3"/>
+                    <circle cx="285" cy="35" r="4"/>
+                    <circle cx="360" cy="130" r="3"/>
+                </g>
+            </svg>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="landing-intro">
+        <div class="landing-section-heading">
+            <span class="landing-kicker">01 / THE IDEA</span>
+            <h2>Progress should feel like <em>something.</em></h2>
+        </div>
+
+        <p>
+            Not another place to collect unfinished to-do lists.
+            Not another reminder that you're behind.
+            A space where every little bit of effort adds up to something
+            bigger.
+        </p>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="landing-features" id="landing-features">
+        <div class="landing-section-heading">
+            <span class="landing-kicker">02 / THE TOOLKIT</span>
+            <h2>Everything has its place.</h2>
+            <p>
+                A closer look at the tools that make up IlluminatEd.
+            </p>
+        </div>
+
+        <div class="landing-feature-grid">
+
+            <!-- TIMER -->
+            <article class="landing-feature landing-feature-large">
+                <div class="landing-feature-copy">
+                    <span class="landing-feature-number">01 — FOCUS</span>
+                    <h3>Make room for deep focus.</h3>
+                    <p>
+                        Set a focus session, choose your pace, and give
+                        one task your attention at a time.
+                    </p>
+                </div>
+
+                <div class="landing-demo landing-timer-demo">
+                    <div class="landing-demo-top">
+                        <span>FOCUS SESSION</span>
+                        <span class="landing-demo-live">● ACTIVE</span>
+                    </div>
+                    <div class="landing-demo-time">25:00</div>
+                    <div class="landing-demo-track">
+                        <span></span>
+                    </div>
+                    <div class="landing-demo-bottom">
+                        <span>ONE THING AT A TIME.</span>
+                        <span>01 / 01</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- TASKS -->
+            <article class="landing-feature">
+                <span class="landing-feature-number">02 — WORKSPACE</span>
+                <h3>Get it out of your head.</h3>
+                <p>
+                    Keep your tasks in one place and make your next
+                    step easier to see.
+                </p>
+
+                <div class="landing-task-demo">
+                    <div class="landing-task-row completed">
+                        <span>✓</span> Review biology notes
+                    </div>
+                    <div class="landing-task-row">
+                        <span class="landing-task-check"></span>
+                        Finish bio problems
+                    </div>
+                    <div class="landing-task-row">
+                        <span class="landing-task-check"></span>
+                        Study geo flashcards
+                    </div>
+                </div>
+            </article>
+
+            <!-- JOURNAL -->
+            <article class="landing-feature">
+                <span class="landing-feature-number">03 — THOUGHTS</span>
+                <h3>A place to leave your thoughts.</h3>
+                <p>
+                    Write about your day, keep your entries, and
+                    revisit the little things you might otherwise forget.
+                </p>
+
+                <div class="landing-journal-demo">
+                    <span>PERSONAL LOGBOOK · ENTRY 04</span>
+                    <p>
+                        today i studied for a little longer.
+                        and actually started that assignment.
+                    </p>
+                    <div class="landing-journal-line"></div>
+                    <small>YOUR THOUGHTS, KEPT.</small>
+                </div>
+            </article>
+
+            <!-- CONSTELLATION -->
+            <article class="landing-feature landing-feature-large landing-constellation-feature">
+                <div class="landing-feature-copy">
+                    <span class="landing-feature-number">04 — YOUR PROGRESS</span>
+                    <h3>Build a sky of your own.</h3>
+                    <p>
+                        Your consistency becomes a constellation.
+                        Each completed task contributes to the bigger picture.
+                    </p>
+                </div>
+
+                <div class="landing-constellation-demo">
+                    <svg viewBox="0 0 420 220" role="img"
+                        aria-label="An illustrated constellation">
+                        <g stroke="rgba(255,204,0,.35)" stroke-width="1.5"
+                            fill="none">
+                            <path d="M35 145 L105 55 L180 110 L260 35 L370 125"/>
+                            <path d="M105 55 L135 180 L260 35"/>
+                        </g>
+                        <g fill="#ffcc00">
+                            <circle cx="35" cy="145" r="4"/>
+                            <circle cx="105" cy="55" r="5"/>
+                            <circle cx="180" cy="110" r="4"/>
+                            <circle cx="260" cy="35" r="5"/>
+                            <circle cx="370" cy="125" r="4"/>
+                            <circle cx="135" cy="180" r="3"/>
+                        </g>
+                    </svg>
+                    <span>EVERY STAR HAS A STORY.</span>
+                </div>
+            </article>
+
+            <!-- LAUNCHPAD -->
+            <article class="landing-feature">
+                <span class="landing-feature-number">05 — LAUNCHPAD</span>
+                <h3>Look beyond the classroom.</h3>
+                <p>
+                    Discover competitions, scholarships, programs,
+                    and learning opportunities gathered in one place.
+                </p>
+
+                <div class="landing-opportunity-demo">
+                    <div>
+                        <span>01</span>
+                        <p>Competitions</p>
+                        <b>↗</b>
+                    </div>
+                    <div>
+                        <span>02</span>
+                        <p>Scholarships</p>
+                        <b>↗</b>
+                    </div>
+                    <div>
+                        <span>03</span>
+                        <p>Programs</p>
+                        <b>↗</b>
+                    </div>
+                </div>
+            </article>
+
+            <!-- DASHBOARD -->
+            <article class="landing-feature">
+                <span class="landing-feature-number">06 — DASHBOARD</span>
+                <h3>See the work adding up.</h3>
+                <p>
+                    Keep an eye on your activity, streaks, and the
+                    progress you've built along the way.
+                </p>
+
+                <div class="landing-progress-demo">
+                    <div class="landing-progress-label">
+                        <span>YOUR CONSISTENCY</span>
+                        <span>IN PROGRESS</span>
+                    </div>
+                    <div class="landing-progress-bars">
+                        <i></i><i></i><i></i><i></i><i></i>
+                        <i></i><i></i><i></i><i></i><i></i>
+                        <i></i><i></i><i></i><i></i>
+                    </div>
+                    <small>ONE DAY AT A TIME.</small>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- AI STUDY STUDIO -->
+<section class="landing-ai-section">
+    <div class="landing-ai-glow"></div>
+
+    <div class="landing-ai-inner">
+        <div class="landing-ai-copy">
+            <span class="landing-kicker">03 / THE AI STUDY STUDIO</span>
+
+            <h2>Meet your new study companion.</h2>
+
+            <p>
+                Your notes don't have to stay notes. Turn your study
+                material into something you can actually learn from.
+                Meet Philenova, your AI study assistant, and explore
+                a smarter way to study.
+            </p>
+
+            <div class="landing-ai-tools">
+                <div class="landing-ai-tool">
+                    <span>✦</span>
+                    <div>
+                        <strong>AI Study Assistant</strong>
+                        <small>Ask questions. Understand concepts.</small>
+                    </div>
+                </div>
+
+                <div class="landing-ai-tool">
+                    <span>▤</span>
+                    <div>
+                        <strong>Smart Notes</strong>
+                        <small>Turn material into organized notes.</small>
+                    </div>
+                </div>
+
+                <div class="landing-ai-tool">
+                    <span>▣</span>
+                    <div>
+                        <strong>Flashcards & Quizzes</strong>
+                        <small>Practice what you've learned.</small>
+                    </div>
                 </div>
             </div>
+
+            <button class="landing-primary landing-ai-button"
+                    onclick="enterTryMode()">
+                EXPLORE THE AI STUDIO <span>↗</span>
+            </button>
+
+            <span class="landing-ai-note">
+                BRING YOUR PDFs. START WITH WHAT YOU HAVE.
+            </span>
         </div>
 
-        <!-- 02 · JOURNAL -->
-        <div class="preview-card preview-right reveal" data-preview="journal">
-            <div class="preview-visual">
-                <div class="mini-journal">
-                    <div class="mini-journal-header">THOUGHTS</div>
-                    <div class="mini-journal-date">DAY 04</div>
-                    <div class="mini-journal-body" id="preview-journal-body"></div>
+        <div class="landing-ai-preview">
+            <div class="landing-ai-preview-header">
+                <div class="landing-ai-brand">
+                    <span class="landing-ai-star">✦</span>
+                    <div>
+                        <strong>Philenova</strong>
+                        <small>YOUR AI STUDY COMPANION</small>
+                    </div>
+                </div>
+                <span class="landing-ai-online">
+                    <i></i> READY
+                </span>
+            </div>
+
+            <div class="landing-ai-chat">
+                <div class="landing-ai-message landing-ai-user">
+                    Can you help me understand this topic?
+                </div>
+
+                <div class="landing-ai-message landing-ai-response">
+                    <span class="landing-ai-response-label">
+                        ✦ PHILENOVA
+                    </span>
+                    Let's break it down into smaller ideas.
+                    We can take it one step at a time.
+                    <div class="landing-ai-response-line"></div>
+                    <div class="landing-ai-response-line short"></div>
                 </div>
             </div>
-            <div class="preview-text">
-                <div class="preview-num">02</div>
-                <div class="preview-title">A journal that remembers</div>
-                <div class="preview-desc">Write once. Come back later. Everything you wrote stays, exactly where you left it.</div>
+
+            <div class="landing-ai-upload">
+                <span class="landing-ai-pdf-icon">PDF</span>
+                <div>
+                    <strong>Your study material</strong>
+                    <small>Upload PDFs to create study tools</small>
+                </div>
+                <span class="landing-ai-upload-arrow">↗</span>
+            </div>
+
+            <div class="landing-ai-preview-tools">
+                <span>FLASHCARDS</span>
+                <span>SMART NOTES</span>
+                <span>QUIZ</span>
+            </div>
+
+            <div class="landing-ai-preview-footer">
+                <span>ILLUMINATED AI STUDIO</span>
+                <span>MADE TO HELP YOU LEARN ✦</span>
             </div>
         </div>
-
-        <!-- 03 · CONSTELLATION -->
-<div class="preview-card preview-left reveal" data-preview="constellation">
-    <div class="preview-text">
-        <div class="preview-num">03</div>
-        <div class="preview-title">A sky you built</div>
-        <div class="preview-desc">Every task lights a star. Enough days — a constellation. You don't break constellations. You finish them.</div>
-    </div>
-    <div class="preview-visual">
-        <div class="mini-constellation">
-            <canvas id="preview-constellation-canvas"></canvas>
-            <div class="mini-constellation-label">CASSIOPEIA</div>
-        </div>
-    </div>
-</div>
-
-<!-- 04 · LAUNCHPAD -->
-<div class="preview-card preview-left reveal" data-preview="launchpad">
-    <div class="preview-text">
-        <div class="preview-num">04</div>
-        <div class="preview-title">Opportunities you didn't know existed</div>
-        <div class="preview-desc">Multiple competitions, programs, and scholarships — in one place. Most students never find out in time.</div>
-    </div>
-    <div class="preview-visual">
-        <div class="mini-launchpad">
-            <div class="mini-launchpad-header">LAUNCHPAD</div>
-            <div class="mini-launchpad-scroll" id="preview-launchpad-scroll"></div>
-        </div>
-    </div>
-</div>
-
     </div>
 </section>
 
-    <section class="story-section" data-align="center">
-        <div class="story-inner">
-            <p class="story-label reveal">๋࣭ ⭑ the quiet part ๋࣭ ⭑</p>
-            <p class="story-big reveal">It even tells you to go to sleep.</p>
-            <p class="story-small reveal story-delay-1">Because we mean it when we say we care about you.</p>
-        </div>
+    <!-- THE PHILOSOPHY -->
+    <section class="landing-philosophy">
+        <div class="landing-philosophy-stars">✦</div>
+        <span class="landing-kicker">03 / A DIFFERENT APPROACH</span>
+        <h2>You don't have to do everything today.</h2>
+        <p>
+            You just have to begin somewhere.
+            Small steps count. Rest counts. Starting again counts.
+        </p>
     </section>
 
-    <section class="story-section story-manifesto" data-align="center">
+    <!-- FINAL CTA -->
+    <section class="landing-final">
+        <div class="landing-final-orb"></div>
 
-    <div class="manifesto-constellations">
-        <div class="manifesto-card"><canvas class="manifesto-canvas" id="manifesto-canvas-1"></canvas></div>
-        <div class="manifesto-card"><canvas class="manifesto-canvas" id="manifesto-canvas-2"></canvas></div>
-        <div class="manifesto-card"><canvas class="manifesto-canvas" id="manifesto-canvas-3"></canvas></div>
-        <div class="manifesto-card"><canvas class="manifesto-canvas" id="manifesto-canvas-4"></canvas></div>
-    </div>
+        <span class="landing-kicker">YOUR NEXT CHAPTER STARTS HERE</span>
+        <h2>Make your own constellation.</h2>
+        <p>
+            No credit card. Just the website,
+            the way it was meant to be used.
+        </p>
 
-    <div class="story-inner" style="position: relative; z-index: 2;">
-        <p class="story-big reveal">You don't break constellations.</p>
-        <p class="story-big reveal story-delay-1">You finish them.</p>
-    </div>
-</section>
+        <button class="landing-primary" onclick="enterTryMode()">
+            TRY IT TODAY<span>↗</span>
+        </button>
 
-    <section class="story-section story-cta" data-align="center">
-        <div class="story-inner">
-            <h2 class="story-cta-title reveal">Try it for free today.</h2>
-<p class="story-cta-sub reveal story-delay-1">
-    No signup. No credit card. Just the app,<br>
-    the way it was meant to be used.
-</p>
-<p class="story-cta-small reveal story-delay-2">
-    Free forever. Built by a student, for students.
-</p>
-            <div class="story-cta-buttons reveal story-delay-2">
-                <button class="glow-button" onclick="enterTryMode()">▶ TRY IT FREE</button>
-            </div>
+        <div class="landing-footer-note">
+            FREE FOREVER · BUILT BY A STUDENT, FOR STUDENTS.
         </div>
     </section>
-
 </section>
+
 
 <!-- Evidence modal -->
 <div id="evidence-modal" class="evidence-modal" onclick="closeEvidenceModal(event)">
