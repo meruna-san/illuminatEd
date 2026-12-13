@@ -1091,16 +1091,10 @@ input[type="checkbox"]:checked { background: var(--accent); border-color: var(--
     user-select: none;
     display: block;
 }
-/* =========================
-   MOBILE PAST / NOW
-========================= */
 
 .mobile-past-btn { display: none; }
 .mobile-history-overlay { display: none; }
 
-/* =========================
-   SLEEP MODAL (12AM–4AM)
-========================= */
 
 .sleep-modal {
     display: none;
@@ -1189,7 +1183,6 @@ input[type="checkbox"]:checked { background: var(--accent); border-color: var(--
     color: #111;
     border-color: var(--accent);
 }
-/* ===== CLOSING ANIMATION ===== */
 
 .sleep-modal.closing {
     animation: sleepFadeOut 0.6s ease forwards;
@@ -1232,7 +1225,7 @@ input[type="checkbox"]:checked { background: var(--accent); border-color: var(--
 }
 
 /* =========================
-   LOGIN SCREEN
+   login
 ========================= */
 
 #login-page.page {
@@ -1363,7 +1356,7 @@ input[type="checkbox"]:checked { background: var(--accent); border-color: var(--
     font-size: 0.85rem;
 }
 /* =========================================
-   STORY PAGE — UPDATED
+   delete later
 ========================================= */
 
 #story-page.page {
@@ -1491,7 +1484,7 @@ body:has(#story-page.active) #time-limit-drawer {
 }
 
 /* =========================================
-   EVIDENCE CARDS — Interactive
+   delete later
 ========================================= */
 
 .evidence-grid {
@@ -1592,7 +1585,7 @@ body:has(#story-page.active) #time-limit-drawer {
     line-height: 1.4;
 }
 /* =========================================
-   EVIDENCE MODAL
+   must delete
 ========================================= */
 
 .evidence-modal {
@@ -1753,7 +1746,7 @@ body:has(#story-page.active) {
 }
 
 /* =========================================
-   PHASE 2 — INTERACTIVE PREVIEWS
+   must delete
 ========================================= */
 
 .story-previews .story-inner {
@@ -1819,7 +1812,6 @@ body:has(#story-page.active) {
     min-height: 260px;
 }
 
-/* ===== MINI TIMER ===== */
 .mini-timer {
     width: 100%;
     max-width: 280px;
@@ -1864,7 +1856,6 @@ body:has(#story-page.active) {
     box-shadow: 0 0 12px rgba(255, 204, 0, 0.5);
 }
 
-/* ===== MINI JOURNAL ===== */
 .mini-journal {
     width: 100%;
     max-width: 320px;
@@ -1935,7 +1926,6 @@ body:has(#story-page.active) {
     51%, 100% { opacity: 0; }
 }
 
-/* ===== MINI CONSTELLATION ===== */
 .mini-constellation {
     width: 100%;
     max-width: 320px;
@@ -2034,7 +2024,6 @@ body:has(#story-page.active) {
     color: #bbb;
 }
 
-/* ===== MINI LAUNCHPAD ===== */
 .mini-launchpad {
     width: 100%;
     max-width: 320px;
@@ -2104,7 +2093,7 @@ body:has(#story-page.active) {
 }
 
 /* =========================================
-   STORY SLEEP TOAST
+ not needed block must delete
 ========================================= */
 
 .story-sleep-toast {
@@ -2286,9 +2275,6 @@ body:has(#story-page.active) {
         opacity: 0.3;
     }
 }
-/* =========================================
-   MANIFESTO — FLOATING CONSTELLATIONS
-========================================= */
 
 .story-manifesto {
     position: relative;
@@ -2314,7 +2300,6 @@ body:has(#story-page.active) {
 
 .manifesto-card.visible { opacity: 1; }
 
-/* Corner placement — away from text */
 .manifesto-card:nth-child(1) { top: 12%; left: 6%; }
 .manifesto-card:nth-child(2) { top: 12%; right: 6%; }
 .manifesto-card:nth-child(3) { bottom: 12%; left: 8%; }
@@ -2326,12 +2311,9 @@ body:has(#story-page.active) {
     display: block;
 }
 
-/* =========================================
-   APP SIDEBAR SHELL
-========================================= */
 
 .app-shell {
-    display: none;  /* hidden until user enters the app */
+    display: none;
     min-height: 100vh;
 }
 
@@ -2345,7 +2327,7 @@ body.app-active #time-limit-drawer {
 }
 
 /* -----------------------------------------
-   SIDEBAR
+   side nav
 ----------------------------------------- */
 
 .app-sidebar {
@@ -2441,7 +2423,6 @@ body.app-active #time-limit-drawer {
     width: 100%;
 }
 
-/* Nav items */
 .sidebar-item {
     display: flex;
     align-items: center;
@@ -2593,7 +2574,7 @@ body.sidebar-collapsed .sidebar-toggle-btn {
 }
 
 /* =========================================
-   INTRO / LOADING SCREEN
+   loading screen (must delete)
    ========================================= */
 
 .intro-screen {
@@ -2656,7 +2637,6 @@ body.sidebar-collapsed .sidebar-toggle-btn {
     filter: brightness(0.3) drop-shadow(0 0 6px rgba(255, 204, 0, 0.15));
 }
 
-/* The ignition moment */
 .intro-bulb.on {
     opacity: 1;
     animation: bulb-ignite 2s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
@@ -2776,11 +2756,7 @@ body.sidebar-collapsed .sidebar-toggle-btn {
     display: none !important;
 }
 
-/* =========================================
-   TIMER COMPLETE MODAL & TOAST
-   ========================================= */
 
-/* Desktop & Base Modal */
 .timer-modal {
     display: none;
     position: fixed;
@@ -2864,7 +2840,7 @@ body.sidebar-collapsed .sidebar-toggle-btn {
 }
 
 /* =========================================
-   PROFILE PAGE
+   profile page
    ========================================= */
 
 .profile-container {
@@ -2949,7 +2925,7 @@ body.sidebar-collapsed .sidebar-toggle-btn {
 }
 
 /* =========================================
-   SETTINGS PAGE
+   settings
    ========================================= */
 
 .settings-grid {
@@ -3022,7 +2998,7 @@ body.sidebar-collapsed .sidebar-toggle-btn {
 }
 
 /* =========================================
-   HOME DASHBOARD
+   dashboard
    ========================================= */
 
 .home-dashboard {
@@ -3070,7 +3046,6 @@ body.sidebar-collapsed .sidebar-toggle-btn {
     filter: drop-shadow(0 0 10px rgba(255, 120, 0, 0.5));
 }
 
-/* Daily Activity Grid */
 .daily-activity-stats {
     display: flex;
     gap: 20px;
@@ -3124,7 +3099,7 @@ body.sidebar-collapsed .sidebar-toggle-btn {
 }
 
 /* =========================================
-   ONBOARDING MODALS
+   modalss
    ========================================= */
 
 .onboarding-modal {
@@ -3579,10 +3554,6 @@ body.app-active .global-footer {
     font-size: 20vw;
 }
 
-/* =========================================
-   LOGIN FORM HEADING
-========================================= */
-
 .login-form-heading {
     font-family: 'Playfair Display', serif;
     font-style: italic;
@@ -3592,10 +3563,6 @@ body.app-active .global-footer {
     margin: 1.8rem 0 1.2rem;
     transition: opacity 0.2s ease;
 }
-
-/* =========================================
-   USERNAME FIELD
-========================================= */
 
 #auth-username {
     width: 100%;
@@ -3608,8 +3575,7 @@ body.app-active .global-footer {
 
 
 /* =========================================
-   ILLUMINATED — NEW LANDING PAGE
-   Scoped to .landing-page only.
+   landing page
 ========================================= */
 
 .landing-page {
@@ -3645,8 +3611,6 @@ body.app-active .global-footer {
 .landing-page a {
     -webkit-tap-highlight-color: transparent;
 }
-
-/* HERO */
 
 .landing-hero {
     min-height: min(900px, 100vh);
@@ -3839,8 +3803,6 @@ body.app-active .global-footer {
     filter: drop-shadow(0 0 7px rgba(255,204,0,.9));
 }
 
-/* INTRO */
-
 .landing-intro {
     max-width: 900px;
     margin: 0 auto;
@@ -3873,8 +3835,6 @@ body.app-active .global-footer {
     line-height: 2;
     font-size: 1.02rem;
 }
-
-/* FEATURES */
 
 .landing-features {
     max-width: 1200px;
@@ -3944,8 +3904,6 @@ body.app-active .global-footer {
     margin: 0;
 }
 
-/* TIMER DEMO */
-
 .landing-demo {
     background: rgba(0,0,0,.4);
     border: 1px solid rgba(255,204,0,.13);
@@ -3993,8 +3951,6 @@ body.app-active .global-footer {
     box-shadow: 0 0 12px rgba(255,204,0,.5);
 }
 
-/* TASK DEMO */
-
 .landing-task-demo {
     margin-top: 28px;
     padding: 16px;
@@ -4034,8 +3990,6 @@ body.app-active .global-footer {
     flex-shrink: 0;
 }
 
-/* JOURNAL DEMO */
-
 .landing-journal-demo {
     margin-top: 28px;
     padding: 20px;
@@ -4066,8 +4020,6 @@ body.app-active .global-footer {
     margin-bottom: 15px;
 }
 
-/* CONSTELLATION DEMO */
-
 .landing-constellation-feature {
     background:
         radial-gradient(ellipse at 75% 50%, rgba(255,204,0,.055), transparent 60%),
@@ -4096,8 +4048,6 @@ body.app-active .global-footer {
     letter-spacing: 2px;
     color: #8a7739;
 }
-
-/* OPPORTUNITIES DEMO */
 
 .landing-opportunity-demo {
     margin-top: 25px;
@@ -4135,7 +4085,6 @@ body.app-active .global-footer {
     color: #777;
 }
 
-/* PROGRESS DEMO */
 
 .landing-progress-demo {
     margin-top: 28px;
@@ -4188,8 +4137,6 @@ body.app-active .global-footer {
     letter-spacing: 1px;
 }
 
-/* PHILOSOPHY */
-
 .landing-philosophy {
     padding: 150px 25px;
     text-align: center;
@@ -4222,8 +4169,6 @@ body.app-active .global-footer {
     color: #888;
     line-height: 1.9;
 }
-
-/* FINAL CTA */
 
 .landing-final {
     padding: 150px 25px 90px;
@@ -4262,7 +4207,6 @@ body.app-active .global-footer {
     margin-top: 75px;
 }
 
-/* REVEAL */
 
 .landing-page .landing-section-heading,
 .landing-page .landing-feature,
@@ -4283,8 +4227,6 @@ body.app-active .global-footer {
     }
 }
 
-/* REDUCED MOTION */
-
 @media (prefers-reduced-motion: reduce) {
     .landing-page *,
     .landing-page *::before,
@@ -4295,10 +4237,6 @@ body.app-active .global-footer {
         transition-duration: .01ms !important;
     }
 }
-
-/* =========================================
-   AI STUDY STUDIO LANDING SECTION
-========================================= */
 
 .landing-ai-section {
     position: relative;
