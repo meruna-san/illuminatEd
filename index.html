@@ -15,13 +15,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="IlluminatEd">
 
-<!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="IlluminatEd — Turn your consistency into a constellation">
 <meta name="twitter:description" content="A study app that makes consistency feel like building something. Focus timer, journal, opportunities, and a constellation that fills as you show up.">
 <meta name="twitter:image" content="https://illuminated.pages.dev/assets/logos/og-image.png">
 
-<!-- SEO description (Google search) -->
 <meta name="description" content="IlluminatEd is a study app that makes consistency feel like building something. Focus timer, journal, opportunities, and a constellation that fills as you show up.">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/responsive.css">
@@ -135,7 +133,6 @@
     <script src="js/script.js" defer></script> 
 </head>
 <body>
-    <!-- ONBOARDING MODALS -->
 <div id="onboarding-modal" class="onboarding-modal">
     <div class="onboarding-card cinematic-step" id="onboarding-step-1">
         <h2 class="onboarding-title">ARE YOU READY?</h2>
@@ -156,10 +153,6 @@
         <button class="glow-button" onclick="finishOnboarding()" style="margin: 1rem auto 0 auto; display: block; width: 100%; max-width: 350px;">ENTER THE APP</button>
     </div>
 </div>
-    <!-- =========================================
-     INTRO / LOADING SCREEN
-     ========================================= -->
-
     <div class="bg-gradient"></div>
 
     <div id="time-limit-drawer">
@@ -260,7 +253,6 @@
 <section id="story-page" class="page active landing-page">
     <canvas id="story-stars" aria-hidden="true"></canvas>
 
-    <!-- HERO -->
     <section class="landing-hero">
         <div class="landing-hero-glow"></div>
 
@@ -315,7 +307,6 @@
         </div>
     </section>
 
-    <!-- INTRODUCTION -->
     <section class="landing-intro">
         <div class="landing-section-heading">
             <span class="landing-kicker">01 / THE IDEA</span>
@@ -330,7 +321,6 @@
         </p>
     </section>
 
-    <!-- FEATURES -->
     <section class="landing-features" id="landing-features">
         <div class="landing-section-heading">
             <span class="landing-kicker">02 / THE TOOLKIT</span>
@@ -342,7 +332,6 @@
 
         <div class="landing-feature-grid">
 
-            <!-- TIMER -->
             <article class="landing-feature landing-feature-large">
                 <div class="landing-feature-copy">
                     <span class="landing-feature-number">01 — FOCUS</span>
@@ -369,7 +358,6 @@
                 </div>
             </article>
 
-            <!-- TASKS -->
             <article class="landing-feature">
                 <span class="landing-feature-number">02 — WORKSPACE</span>
                 <h3>Get it out of your head.</h3>
@@ -393,7 +381,6 @@
                 </div>
             </article>
 
-            <!-- JOURNAL -->
             <article class="landing-feature">
                 <span class="landing-feature-number">03 — THOUGHTS</span>
                 <h3>A place to leave your thoughts.</h3>
@@ -413,7 +400,6 @@
                 </div>
             </article>
 
-            <!-- CONSTELLATION -->
             <article class="landing-feature landing-feature-large landing-constellation-feature">
                 <div class="landing-feature-copy">
                     <span class="landing-feature-number">04 — YOUR PROGRESS</span>
@@ -445,7 +431,6 @@
                 </div>
             </article>
 
-            <!-- LAUNCHPAD -->
             <article class="landing-feature">
                 <span class="landing-feature-number">05 — LAUNCHPAD</span>
                 <h3>Look beyond the classroom.</h3>
@@ -473,7 +458,6 @@
                 </div>
             </article>
 
-            <!-- DASHBOARD -->
             <article class="landing-feature">
                 <span class="landing-feature-number">06 — DASHBOARD</span>
                 <h3>See the work adding up.</h3>
@@ -499,7 +483,6 @@
         </div>
     </section>
 
-    <!-- AI STUDY STUDIO -->
 <section class="landing-ai-section">
     <div class="landing-ai-glow"></div>
 
@@ -605,7 +588,6 @@
     </div>
 </section>
 
-    <!-- THE PHILOSOPHY -->
     <section class="landing-philosophy">
         <div class="landing-philosophy-stars">✦</div>
         <span class="landing-kicker">03 / A DIFFERENT APPROACH</span>
@@ -616,7 +598,6 @@
         </p>
     </section>
 
-    <!-- FINAL CTA -->
     <section class="landing-final">
         <div class="landing-final-orb"></div>
 
@@ -637,8 +618,6 @@
     </section>
 </section>
 
-
-<!-- Evidence modal -->
 <div id="evidence-modal" class="evidence-modal" onclick="closeEvidenceModal(event)">
     <div class="evidence-modal-card" onclick="event.stopPropagation()">
         <button class="evidence-close" type="button" onclick="closeEvidenceModal()">✕</button>
@@ -781,9 +760,7 @@
 
     </div>
 </section>
-<!-- ==========================================
-     AI STUDY STUDIO
-     ========================================== -->
+
 <section class="page" id="ai-studio-page"></section>
         <section id="timer-page" class="page">
     <div class="timer-container">
@@ -1152,14 +1129,10 @@
     </main>
 </div>
 
-<!-- =========================================
-     MOBILE BOTTOM NAVIGATION
-     ========================================= -->
 <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
 
 <nav class="mobile-bottom-nav" id="mobile-bottom-nav">
 
-    <!-- FOCUS -->
     <div class="mobile-nav-group" data-group="focus">
 
         <div class="mobile-nav-submenu">
@@ -1203,8 +1176,6 @@
 
     </div>
 
-
-    <!-- LAUNCHPAD -->
     <div class="mobile-nav-group mobile-direct-group">
 
         <button
@@ -1222,8 +1193,6 @@
 
     </div>
 
-
-    <!-- HOME -->
     <div class="mobile-nav-group mobile-home-group">
 
         <button
@@ -1241,8 +1210,6 @@
 
     </div>
 
-
-    <!-- SANCTUARY -->
     <div class="mobile-nav-group" data-group="sanctuary">
 
         <div class="mobile-nav-submenu">
@@ -1288,8 +1255,6 @@
 
     </div>
 
-
-    <!-- ACCOUNT -->
 <div class="mobile-nav-group mobile-direct-group">
 
     <button
@@ -1309,7 +1274,6 @@
 
 </nav>
 
-<!-- TIMER COMPLETE MODAL & TOAST -->
 <div id="timer-complete-modal" class="timer-modal">
     <div class="timer-modal-card">
         <div class="timer-modal-icon" id="timer-modal-icon">✨</div>
@@ -1356,7 +1320,7 @@
         </div>
     </div>
 </div>
-<!-- CONSTELLATION UNLOCK MODAL -->
+
 <div id="constellation-unlock-modal" class="constellation-unlock-modal">
     <div class="constellation-unlock-card">
         <div class="unlock-icon">🌌</div>
@@ -1368,7 +1332,6 @@
     </div>
 </div>
 
-<!-- GLOBAL FOOTER -->
 <footer class="global-footer">
     <div class="footer-content">
         <div class="footer-left">
