@@ -4601,3 +4601,13 @@ body.app-active .global-footer {
     font-size: .48rem;
     letter-spacing: .7px;
 }
+
+body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;
+}
