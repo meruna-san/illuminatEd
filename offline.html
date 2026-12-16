@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffcc00">
+  <title>Offline | IlluminatEd</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #111;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    main { padding: 30px; }
+    h1 { color: #ffcc00; }
+    button {
+      padding: 12px 24px;
+      border: 0;
+      border-radius: 8px;
+      background: #ffcc00;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>You're offline.</h1>
+    <p>IlluminatEd needs an internet connection to load your study space.</p>
+    <button onclick="location.reload()">Try again</button>
+  </main>
+</body>
+</html>

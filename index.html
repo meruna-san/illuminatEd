@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IlluminatEd | Aesthetic Focus</title>
     <link rel="icon" type="image/png" href="assets/logos/favicon.png">
+    <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#ffcc00">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://illuminated.pages.dev/">
 <meta property="og:title" content="IlluminatEd — Turn your consistency into a constellation">
@@ -723,7 +726,7 @@
             </div>
             <div class="profile-stat-card">
                 <div class="profile-stat-value" id="home-constellations">0</div>
-                <div class="profile-stat-label">Constellations</div>
+                <div class="profile-stat-label">Constellation</div>
             </div>
         </div>
 
@@ -1348,5 +1351,18 @@
         © 2026 IlluminatEd. All rights reserved.
     </div>
 </footer>
+
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/pwabuilder-sw.js")
+      .catch((error) => {
+        console.error("Service worker registration failed:", error);
+      });
+  });
+}
+</script>
+
 </body>
 </html>
