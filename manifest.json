@@ -4,6 +4,7 @@
   "name": "IlluminatEd",
   "short_name": "Illum",
   "description": "IlluminatEd is a study app that makes consistency feel like building something. Focus timer, journal, opportunities, and a constellation that fills as you show up.",
+  "lang": "en",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -11,6 +12,7 @@
   "dir": "auto",
   "background_color": "#000000",
   "theme_color": "#ffcc00",
+  "prefer_related_applications": false,
   "categories": [
     "education",
     "productivity",
@@ -42,6 +44,7 @@
       "src": "/assets/screenshots/mobile.png",
       "sizes": "720x1280",
       "type": "image/png",
+      "form_factor": "narrow",
       "label": "IlluminatEd mobile dashboard"
     }
   ]
