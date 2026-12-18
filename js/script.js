@@ -1,6 +1,4 @@
-// --- LIVE EXTERNAL DATABASE PORT STREAM ---
 const OPPORTUNITIES_DATABASE = [
-    // --- COMPETITIONS ---
     { title: "Breakthrough Junior Challenge", category: "competition", tags: ["STEM", "Science"], description: "Global science video competition (ages 13–18). Explain a complex big idea in physics, life sciences, or math visually in a short video.", deadline: "ANNUAL", meta: "$250K SCHOLARSHIP PRIZE", link: "https://breakthroughjuniorchallenge.org" },
     { title: "Conrad Challenge", category: "competition", tags: ["STEM", "Business"], description: "Innovation and entrepreneurship competition where teams design sustainable solutions to global real-world challenges.", deadline: "VARIES", meta: "GLOBAL STAGE // AGES 13-18", link: "https://www.conradchallenge.org" },
     { title: "NASA Space Apps Challenge", category: "competition", tags: ["STEM", "Coding", "Space"], description: "Massive international hackathon where teams leverage NASA's open-source data to address problems on Earth and in space.", deadline: "OCTOBER", meta: "FREE // GLOBAL HACKATHON", link: "https://www.nasaspaceappschallenge.org" },
@@ -11,23 +9,20 @@ const OPPORTUNITIES_DATABASE = [
     { title: "Blue Ocean Competition", category: "competition", tags: ["Business"], description: "Prestigious virtual business pitch competition for high school entrepreneurs to layout strategic startup formulas.", deadline: "VARIES", meta: "FREE // GLOBAL VIRTUAL", link: "https://blueoceancompetition.org" },
     { title: "Diamond Challenge", category: "competition", tags: ["Business"], description: "Global entrepreneurship engine providing hands-on opportunities to pitch game-changing startup theories.", deadline: "VARIES", meta: "INVESTMENT FUND PRIZES", link: "https://diamondchallenge.org" },
 
-    // --- SUMMER PROGRAMS ---
     { title: "Yale Young Global Scholars (YYGS)", category: "summer", tags: ["Global"], description: "Unparalleled academic summer experience hosting students across global humanities, innovations, and policy tracks.", deadline: "VARIES", meta: "YALE RESIDENTIAL CAMPUS", link: "https://globalscholars.yale.edu" },
     { title: "Research Science Institute (RSI)", category: "summer", tags: ["Research"], description: "Ultra-selective flagship summer cycle blending advanced scientific theory on-campus with authentic thesis creation.", deadline: "JANUARY", meta: "100% FREE // MIT CAMPUS", link: "https://www.cee.org/programs/research-science-institute" },
     { title: "LaunchX Entrepreneurship", category: "summer", tags: ["Tech"], description: "Rigorous summer program where top-tier students construct actual functioning corporate startups from absolute scratch.", deadline: "VARIES", meta: "STARTUP LAB ACCELERATOR", link: "https://www.launchx.com" },
 
-    // --- LEARNING & PROJECTS ---
     { title: "Zooniverse Citizen Science", category: "learning", tags: ["Citizen Science"], description: "Contribute to real active scientific investigations globally by analyzing telescope footage, climate logs, and data matrices.", deadline: "ONGOING", meta: "SELF-PACED APP MATERIAL", link: "https://www.zooniverse.org" },
     { title: "IASC Asteroid Search", category: "learning", tags: ["Citizen Science"], description: "Discover original astronomical assets. Analyze real-time deep space image data to map undetected celestial materials.", deadline: "CAMPAIGNS", meta: "ASTRONOMY PROJECTS TEAM", link: "http://iasc.cosmosearch.org" },
     { title: "MIT OpenCourseWare", category: "learning", tags: ["Courses"], description: "Unlock full authentic semester material streams representing direct undergraduate curricula branches from MIT catalog blocks.", deadline: "SELF-PACED", meta: "FREE STUDY MATERIALS", link: "https://ocw.mit.edu" },
 
-    // --- SCHOLARSHIPS ---
     { title: "The Gates Scholarship", category: "scholarship", tags: ["Leadership", "Full-Ride"], description: "Highly selective full-ride scholarship for outstanding, minority high school seniors with strong academic tracking.", deadline: "SEPTEMBER", meta: "FULL-RIDE // FUNDING", link: "https://www.thegatesscholarship.org" },
     { title: "Coca-Cola Scholars Program", category: "scholarship", tags: ["Service", "Merit"], description: "Achievement-based scholarship awarded to graduating high school seniors recognized for their capacity to lead and serve.", deadline: "OCTOBER", meta: "$20,000 AWARD", link: "https://www.coca-colascholarsfoundation.org" },
     { title: "Regeneron Science Talent Search", category: "scholarship", tags: ["STEM", "Research"], description: "The nation's oldest and most prestigious science and math competition for high school seniors doing independent research.", deadline: "NOVEMBER", meta: "UP TO $250,000 PRIZES", link: "https://www.societyforscience.org/regeneron-sts" }
 ];
 /* =========================================
-   INTRO / LOADING SCREEN SEQUENCE
+   loading screen (must delete)
    ========================================= */
 (function runIntro() {
     const intro = document.getElementById('intro-screen');
@@ -42,7 +37,6 @@ const OPPORTUNITIES_DATABASE = [
 })();
 let currentMainSector = 'all';
 
-// --- GLOBAL ROUTING & NAVIGATION UNDERLINE ---
 window.showPage = function(pageId) {
         if (pageId === 'home') {
         populateHomeDashboard();
@@ -73,7 +67,6 @@ window.showPage = function(pageId) {
 
 };
 
-// --- RUNTIME ERROR LOGGING & DEV HELPERS ---
 window.__appErrors = [];
 window.addEventListener('error', (e) => {
     try { console.error('App uncaught error:', e.error || e.message || e); } catch (err) {}
@@ -92,7 +85,7 @@ window.__checkRequiredDOM = function(list) {
     return missing;
 };
 // ==========================================
-// TIMER, CLOCK, POMODORO, AND STOPWATCH LOGIC
+// timer logicc
 // ==========================================
 let timerId = null;
 let currentMode = 'timer';
@@ -264,7 +257,6 @@ window.applyCustomTime = function() {
     }
 };
 
-// --- STREAK CONTINUITY SYSTEM ---
 let currentStreak = 0;
 let lastActiveDate = "";
 
@@ -295,52 +287,46 @@ function verifyStreakIntegrity(isNewTaskCompleted = false) {
     }
 }
 
-// --- CONSTELLATION PATTERNS ---
+// ==========================================
+// constellation patterns
+// ==========================================
 const SCIENTIFIC_CATALOG = [
-    // --- EASY (3-4 Stars) ---
     { name: "TRIANGULUM", level: "LEVEL 1 (EASY)", nodes: [{x:80, y:40}, {x:40, y:120}, {x:120, y:120}] },
     { name: "ARIES", level: "LEVEL 1 (EASY)", nodes: [{x:30, y:110}, {x:70, y:70}, {x:110, y:50}, {x:135, y:65}] },
     { name: "DELPHINUS", level: "LEVEL 2 (EASY)", nodes: [{x:40, y:60}, {x:70, y:40}, {x:100, y:60}, {x:120, y:90}] },
     { name: "CORVUS", level: "LEVEL 2 (EASY)", nodes: [{x:40, y:40}, {x:110, y:30}, {x:120, y:110}, {x:50, y:130}] },
     { name: "CRUX", level: "LEVEL 2 (EASY)", nodes: [{x:80, y:20}, {x:80, y:140}, {x:40, y:80}, {x:120, y:80}] },
     
-    // --- MEDIUM (5-6 Stars) ---
     { name: "CASSIOPEIA", level: "LEVEL 3 (MEDIUM)", nodes: [{x:20, y:60}, {x:50, y:100}, {x:80, y:70}, {x:110, y:110}, {x:140, y:60}] },
     { name: "LYRA", level: "LEVEL 3 (MEDIUM)", nodes: [{x:80, y:20}, {x:60, y:70}, {x:100, y:70}, {x:80, y:110}, {x:80, y:140}] },
     { name: "PEGASUS", level: "LEVEL 4 (MEDIUM)", nodes: [{x:40, y:40}, {x:120, y:40}, {x:120, y:110}, {x:40, y:110}, {x:20, y:70}, {x:140, y:120}] },
     { name: "AURIGA", level: "LEVEL 4 (MEDIUM)", nodes: [{x:40, y:120}, {x:80, y:30}, {x:120, y:120}, {x:60, y:70}, {x:100, y:70}] },
     { name: "LEO", level: "LEVEL 4 (MEDIUM)", nodes: [{x:30, y:40}, {x:60, y:60}, {x:80, y:40}, {x:110, y:60}, {x:130, y:110}, {x:110, y:130}] },
     
-    // --- HARD (7-8 Stars) ---
     { name: "CYGNUS", level: "LEVEL 5 (HARD)", nodes: [{x:80, y:20}, {x:80, y:70}, {x:40, y:70}, {x:120, y:70}, {x:80, y:110}, {x:80, y:140}] },
     { name: "ORION", level: "LEVEL 5 (HARD)", nodes: [{x:45, y:40}, {x:115, y:45}, {x:65, y:90}, {x:80, y:90}, {x:95, y:90}, {x:40, y:140}, {x:120, y:135}] },
     { name: "URSA MAJOR", level: "LEVEL 6 (HARD)", nodes: [{x:20, y:40}, {x:50, y:30}, {x:80, y:50}, {x:110, y:70}, {x:140, y:90}, {x:120, y:120}, {x:90, y:110}] },
     { name: "SCORPIUS", level: "LEVEL 6 (HARD)", nodes: [{x:20, y:30}, {x:40, y:50}, {x:60, y:70}, {x:80, y:80}, {x:100, y:100}, {x:120, y:120}, {x:110, y:140}, {x:90, y:130}] },
     { name: "TAURUS", level: "LEVEL 6 (HARD)", nodes: [{x:80, y:20}, {x:70, y:60}, {x:100, y:60}, {x:50, y:100}, {x:120, y:100}, {x:30, y:130}, {x:140, y:130}] },
     
-    // --- EXPERT (9-10 Stars) ---
     { name: "DRACO", level: "LEVEL 7 (EXPERT)", nodes: [{x:20, y:30}, {x:40, y:40}, {x:60, y:30}, {x:80, y:50}, {x:100, y:40}, {x:120, y:60}, {x:130, y:80}, {x:110, y:100}, {x:90, y:120}, {x:70, y:140}] },
     { name: "PERSEUS", level: "LEVEL 7 (EXPERT)", nodes: [{x:40, y:20}, {x:70, y:50}, {x:100, y:80}, {x:80, y:120}, {x:120, y:140}, {x:20, y:70}, {x:60, y:100}, {x:130, y:60}, {x:30, y:120}] },
     { name: "AQUILA", level: "LEVEL 8 (EXPERT)", nodes: [{x:80, y:30}, {x:100, y:60}, {x:120, y:30}, {x:100, y:100}, {x:110, y:140}, {x:80, y:110}, {x:60, y:80}, {x:40, y:100}, {x:20, y:80}] },
     { name: "GEMINI", level: "LEVEL 8 (EXPERT)", nodes: [{x:40, y:20}, {x:50, y:60}, {x:30, y:100}, {x:120, y:20}, {x:110, y:60}, {x:130, y:100}, {x:70, y:80}, {x:90, y:80}, {x:80, y:130}, {x:80, y:150}] },
     
-    // --- MASTER (11+ Stars) ---
     { name: "HYDRA", level: "LEVEL 9 (MASTER)", nodes: [{x:20, y:20}, {x:40, y:40}, {x:60, y:60}, {x:80, y:80}, {x:100, y:100}, {x:120, y:120}, {x:110, y:140}, {x:90, y:150}, {x:70, y:130}, {x:50, y:110}, {x:30, y:90}] },
     { name: "CENTAURUS", level: "LEVEL 9 (MASTER)", nodes: [{x:30, y:30}, {x:50, y:50}, {x:70, y:30}, {x:90, y:50}, {x:110, y:70}, {x:130, y:90}, {x:120, y:120}, {x:100, y:140}, {x:80, y:130}, {x:60, y:110}, {x:40, y:90}, {x:20, y:70}] },
     { name: "CARINA", level: "LEVEL 10 (MASTER)", nodes: [{x:40, y:20}, {x:60, y:40}, {x:80, y:60}, {x:100, y:80}, {x:120, y:100}, {x:110, y:120}, {x:90, y:140}, {x:70, y:130}, {x:50, y:110}, {x:30, y:90}, {x:50, y:70}, {x:70, y:50}] },
     { name: "ERIDANUS", level: "LEVEL 10 (MASTER)", nodes: [{x:20, y:20}, {x:40, y:40}, {x:60, y:60}, {x:80, y:80}, {x:100, y:60}, {x:120, y:40}, {x:140, y:60}, {x:130, y:100}, {x:110, y:120}, {x:90, y:140}, {x:70, y:130}, {x:50, y:110}] },
     
-    // --- LEGENDARY (12 Stars) ---
     { name: "CETUS", level: "LEVEL 11 (LEGENDARY)", nodes: [{x:20, y:20}, {x:40, y:40}, {x:60, y:60}, {x:80, y:80}, {x:100, y:100}, {x:120, y:120}, {x:130, y:140}, {x:110, y:150}, {x:90, y:130}, {x:70, y:110}, {x:50, y:90}, {x:30, y:70}] },
     { name: "ANDROMEDA", level: "LEVEL 11 (LEGENDARY)", nodes: [{x:30, y:20}, {x:50, y:40}, {x:70, y:60}, {x:90, y:80}, {x:110, y:100}, {x:130, y:120}, {x:140, y:140}, {x:120, y:150}, {x:100, y:130}, {x:80, y:110}, {x:60, y:90}, {x:40, y:70}] },
     { name: "SERPENS", level: "LEVEL 12 (LEGENDARY)", nodes: [{x:20, y:30}, {x:40, y:50}, {x:60, y:70}, {x:80, y:90}, {x:100, y:110}, {x:120, y:130}, {x:130, y:150}, {x:110, y:140}, {x:90, y:120}, {x:70, y:100}, {x:50, y:80}, {x:30, y:60}, {x:10, y:40}] },
     { name: "AQUARIUS", level: "LEVEL 12 (LEGENDARY)", nodes: [{x:20, y:20}, {x:50, y:40}, {x:80, y:60}, {x:110, y:80}, {x:140, y:100}, {x:130, y:130}, {x:100, y:140}, {x:70, y:120}, {x:40, y:100}, {x:60, y:80}, {x:90, y:100}, {x:120, y:120}] },
     
-    // --- MYTHIC (13-15 Stars) ---
     { name: "OPHIUCHUS", level: "LEVEL 13 (MYTHIC)", nodes: [{x:30, y:30}, {x:60, y:50}, {x:90, y:70}, {x:120, y:90}, {x:140, y:120}, {x:130, y:140}, {x:100, y:130}, {x:70, y:110}, {x:40, y:90}, {x:20, y:70}, {x:50, y:40}, {x:80, y:60}, {x:110, y:80}] },
     { name: "BOOTES", level: "LEVEL 14 (MYTHIC)", nodes: [{x:40, y:20}, {x:60, y:40}, {x:80, y:60}, {x:100, y:80}, {x:120, y:100}, {x:130, y:130}, {x:100, y:140}, {x:70, y:120}, {x:40, y:100}, {x:20, y:80}, {x:30, y:50}, {x:50, y:70}, {x:70, y:90}, {x:90, y:110}] },
     
-    // --- ULTIMATE (16+ Stars) ---
     { name: "ARGO NAVIS", level: "LEVEL 15 (ULTIMATE)", nodes: [{x:20, y:20}, {x:40, y:40}, {x:60, y:60}, {x:80, y:80}, {x:100, y:100}, {x:120, y:120}, {x:140, y:140}, {x:130, y:150}, {x:110, y:130}, {x:90, y:110}, {x:70, y:90}, {x:50, y:70}, {x:30, y:50}, {x:10, y:30}, {x:30, y:20}, {x:50, y:40}] }
 ];
 
@@ -349,7 +335,6 @@ let currentProgressStars = 0;
 let vaultCollection = [];
 let starNodes = [];
 
-// --- PERSISTENCE ENGINE (Cloud) ---
 async function saveProgress() {
     const { data: { user } } = await supabaseClient.auth.getUser();
     if (!user) return; 
@@ -460,7 +445,7 @@ function renderVaultGallery() {
         const emptyNotice = document.createElement('div');
         emptyNotice.className = 'empty-vault-notice';
         emptyNotice.textContent =
-            'No completed constellations discovered yet. Execute non-repetitive goals to unlock entries.';
+            'No completed constellations discovered yet. Complete goals and tasks to unlock entries.';
 
         shelf.appendChild(emptyNotice);
         return;
@@ -540,7 +525,6 @@ function renderAppCanvasLoop() {
 }
 requestAnimationFrame(renderAppCanvasLoop);
 
-// --- EMBER BOX TRAIL MECHANICS ---
 let trailParticles = [];
 function resizeTrailCanvas() {
     const tCanvas = document.getElementById('trail-canvas');
@@ -618,7 +602,6 @@ function renderTrailLoop() {
 }
 requestAnimationFrame(renderTrailLoop);
 
-// --- ANTI-SPAM SHIELD MECHANICS ---
 let historicalLoggedTasks = [];
 let lastExecutionTimestamp = 0;
 function checkAntiSpamValidity(rawString) {
@@ -635,8 +618,6 @@ function checkAntiSpamValidity(rawString) {
     return true;
 }
 
-
-// --- SECURE LOCAL STORAGE DATA ENGINE ---
 
 function readStoredStringArray(key) {
     try {
@@ -659,7 +640,6 @@ function createTaskListItem(value, isGoal = false) {
     const textNode = document.createElement("span");
     textNode.className = "task-text-node";
 
-    // textContent treats user input as text, never HTML.
     textNode.textContent = isGoal ? `🎯 ${value}` : value;
 
     const checkbox = document.createElement("input");
@@ -713,8 +693,6 @@ function loadStoredLists() {
         });
     }
 }
-
-// --- TASK ENTRY ACTIONS ---
 
 window.addTask = function () {
     const input = document.getElementById("task-input");
@@ -772,7 +750,6 @@ window.handleItemCompletion = function (checkboxElement) {
     }, 400);
 };
 
-// --- LAUNCHPAD SUBSYSTEM RENDER ENGINE ---
 function renderLaunchpadGrid(data) {
     const grid = document.getElementById('opps-grid');
     if (!grid) return;
@@ -853,7 +830,7 @@ window.addEventListener('resize', () => {
 });
 
 // ===============================
-// Thoughts Studio Core Engine
+// main thoughts
 // ===============================
 const IlluminatEdThoughts = (function(){
 
@@ -1410,7 +1387,6 @@ if (toggleBtn) {
         };
     }
 
-        // --- SUPABASE FUNCTIONS FOR JOURNAL ---
     async function fetchJournalFromDB() {
         const { data: { user } } = await supabaseClient.auth.getUser();
         if (!user) return;
@@ -1459,7 +1435,6 @@ if (toggleBtn) {
         }
     }
 
-    // --- INIT STUDIO ---
     async function initStudio() {
         const savedTitle = localStorage.getItem('book_studio_title') || 'Thoughts';
         if(bookTitleInput) bookTitleInput.value = savedTitle;
@@ -1646,7 +1621,7 @@ spark.style.setProperty(
 
 }
 // ==========================================
-// SLEEP NOTIFICATION (12AM – 4AM)
+// sleep notif (12-4am)
 // ==========================================
 
 const SLEEP_MESSAGES = [
@@ -1777,7 +1752,7 @@ document.head.appendChild(sleepStyle);
 
 
 /* =========================================
-   ILLUMINATED — LANDING PAGE SCRIPTS
+ landing page (check if imp)
 ========================================= */
 
 (function initLandingPage() {
@@ -1785,8 +1760,6 @@ document.head.appendChild(sleepStyle);
     const canvas = document.getElementById('story-stars');
 
     if (!page || !canvas) return;
-
-    /* STARFIELD */
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -1909,7 +1882,7 @@ document.head.appendChild(sleepStyle);
 
 
 // ==========================================
-// TIMER MODAL & TOAST LOGIC
+// timer modals 
 // ==========================================
 
 window.showTimerModal = function(wasFocus) {
@@ -1999,7 +1972,7 @@ window.tapTimerToast = function() {
 };
 
 // ==========================================
-// PROFILE & SETTINGS LOGIC
+// profile and settings
 // ==========================================
 
 window.toggleTheme = function() {
@@ -2022,7 +1995,6 @@ window.saveUsername = async function() {
 
     if (errorEl) errorEl.textContent = '';
 
-    // ---------- BANNED WORDS ----------
     const bannedWords = [
         "fuck", "shit", "bitch", "nazi", "racist", "nigga", "nigger", "cunt",
         "motherfucker", "pussy", "dick", "cock", "asshole", "bullshit", "dumbass",
@@ -2118,7 +2090,7 @@ window.saveUsername = async function() {
 };
 
 // ==========================================
-// HOME DASHBOARD LOGIC
+// dashboard
 // ==========================================
 window.populateHomeDashboard = async function() {
     const savedName = localStorage.getItem('illuminated_username');
@@ -2197,7 +2169,7 @@ if (homeGoalList) {
 };
 
 // ==========================================
-// WHAT'S NEW / UPDATE LOGIC
+// whats new (integrate later)
 // ==========================================
 
 const LATEST_VERSION = "1.1"; 
@@ -2303,10 +2275,6 @@ window.openMiniTimer = async function() {
         console.log(e);
     }
 };
-
-// ==========================================
-// MISSING FUNCTIONS 
-// ==========================================
 
 window.setTimer = function(minutes) {
     timeLeft = parseInt(minutes, 10) * 60;

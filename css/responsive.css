@@ -1,9 +1,5 @@
 /* =========================================
-   MOBILE RESPONSIVE
-========================================= */
-
-/* =========================================
-   SLEEP TOAST — BASE (applies everywhere)
+   sleep toast notif
 ========================================= */
 
 .sleep-toast {
@@ -514,7 +510,7 @@ body.app-active #mobile-nav-backdrop {
         }
 
         /* =========================================
-    story thing
+    story thing (must delete)
     ========================================= */
 
         .story-section {
@@ -742,7 +738,6 @@ body.app-active #mobile-nav-backdrop {
         .story-sleep-toast-title { font-size: 0.65rem; letter-spacing: 2px; }
         .story-sleep-toast-text { font-size: 0.78rem; }
 
-        /* Story sleep modal */
         .story-sleep-modal {
             padding: 1rem;
         }
@@ -1385,16 +1380,9 @@ body.app-active #main-content {
     }
 }
 
-/* =========================================
-   ILLUMINATED — MOBILE VISUAL REFINEMENT
-   Keeps desktop identity on smaller screens
-========================================= */
-
     .landing-page {
         overflow: hidden;
     }
-
-    /* HERO */
 
     .landing-hero {
         min-height: 90svh;
@@ -1457,8 +1445,6 @@ body.app-active #main-content {
         height: 550px;
     }
 
-    /* INTRO */
-
     .landing-intro {
         padding: 100px 25px;
     }
@@ -1475,8 +1461,6 @@ body.app-active #main-content {
         font-size: .92rem;
         line-height: 1.9;
     }
-
-    /* FEATURES */
 
     .landing-features {
         padding: 75px 17px 100px;
@@ -1548,8 +1532,6 @@ body.app-active #main-content {
         gap: 5px;
     }
 
-    /* AI STUDIO */
-
     .landing-ai-section {
         padding: 85px 18px;
     }
@@ -1602,8 +1584,6 @@ body.app-active #main-content {
         font-size: .43rem;
     }
 
-    /* PHILOSOPHY */
-
     .landing-philosophy {
         padding: 105px 25px;
     }
@@ -1615,8 +1595,6 @@ body.app-active #main-content {
     .landing-philosophy p {
         font-size: .9rem;
     }
-
-    /* FINAL CTA */
 
     .landing-final {
         padding: 100px 22px 70px;
